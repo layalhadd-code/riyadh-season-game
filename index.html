@@ -1749,7 +1749,7 @@ function matchList(){return POOL.map(scoreCandidate).sort(function(a,b){return b
 function interestChips(keys,shared){return keys.filter(function(k){return BYKEY[k];}).map(function(k){return '<span class="sgtag'+(shared&&shared.indexOf(k)>=0?' hit':'')+'">'+BYKEY[k].label+'</span>';}).join('');}
 
 /* ----- public listing: what other members would see about me ----- */
-function togglePublic(){publicMatch=!publicMatch;save();renderNf();toast(publicMatch?'You’re open to meeting new friends. Your number stays private':'Hidden. You won’t be suggested as a new friend');}
+function togglePublic(){publicMatch=!publicMatch;save();renderNf();var sc=document.querySelector('.screen.active');if(sc&&sc.dataset.s==='outing'&&curOuting)renderOuting();toast(publicMatch?'You’re open to meeting new friends. Your number stays private':'Hidden. You won’t be suggested as a new friend');}
 function setNfAge(v){var n=parseInt(v,10);NF.age=(n>=18&&n<=99)?n:0;save();renderNfHead();}
 function setNfGender(g){NF.g=NF.g===g?'':g;save();renderNf();}
 function nfLine(){return [NF.age?String(NF.age):'',genderWord(NF.g)].filter(Boolean).join(' · ')||'Add your age and gender';}
@@ -1772,7 +1772,22 @@ function renderNf(){
 /* ----- new friends for one outing: a gathering, kept together as a circle ----- */
 var GOSCAN=[["","Who’s going","members attending this event"],["","Interests","matched to yours"],["","Age and gender","from each profile"],["","Safety","verified accounts · women-only option"]];
 var gmOuting=null,gmSel={},gmGender='all',tgO=null;
+/* matching works both ways: nobody sees other members before they are listed themselves */
+function openOptIn(){
+  showAct('<h4>Opt in to meet new friends</h4><div class="wasub" style="margin-bottom:10px">Matching works both ways. To see members who share your taste, you’re listed for them too: they see your first name, age, gender and interests. Your number stays private. You can turn this off any time under “Going solo sometimes?”.</div>'+
+    '<input class="pvname" id="oiName" placeholder="Your first name" maxlength="24" autocomplete="given-name" value="'+esc(USER_NAME)+'">'+
+    '<button class="btn primary" style="margin-top:12px" onclick="confirmOptIn()">List me and find new friends</button><button class="btn ghost" style="margin-top:8px" onclick="closeAct()">Not now</button>');
+}
+function confirmOptIn(){
+  var box=document.getElementById('oiName');if(box)setName(box.value);
+  if(!USER_NAME){toast('Add your first name. It’s what other members see');if(box)box.focus();return;}
+  publicMatch=true;save();renderNf();closeAct();
+  toast('You’re listed. Your number stays private');
+  var sc=document.querySelector('.screen.active');
+  if(curOuting&&sc&&(sc.dataset.s==='outing'||sc.dataset.s==='together'))openGoMatch();
+}
 function openGoMatch(){
+  if(!publicMatch){openOptIn();return;}
   gmOuting=curOuting;go('gomatch');
   var rows=document.getElementById('gmScan');rows.innerHTML='';document.getElementById('gmResult').hidden=true;document.getElementById('gmScanBox').hidden=false;
   document.getElementById('gmFor').textContent=gmOuting.t+' · '+gmOuting.d;
@@ -1830,7 +1845,9 @@ function renderCircle(){
 /* on the outing: the way into a gathering, or the circle if there is one */
 function circleCardHtml(o){
   var c=CIRCLES[o.id];
-  if(!c)return '<div class="handoff" style="margin-top:12px;"><span class="wbk">None of your friends free?<span class="pvtag">Preview</span></span>Meet new friends: invite a few members who are also going and share your taste. Invite two or more and it’s a small gathering, not a one-to-one.<button class="btn ghost" style="margin-top:9px" onclick="openGoMatch()">Find new friends for this event</button></div>';
+  if(!c)return '<div class="handoff" style="margin-top:12px;"><span class="wbk">None of your friends free?<span class="pvtag">Preview</span></span>'+(publicMatch
+    ?'Meet new friends: invite a few members who are also going and share your taste. Invite two or more and it’s a small gathering, not a one-to-one.<button class="btn ghost" style="margin-top:9px" onclick="openGoMatch()">Find new friends for this event</button>'
+    :'Meet new friends who are also going and share your taste. Opt in first: you see other members once you’re listed for them too.<button class="btn ghost" style="margin-top:9px" onclick="openOptIn()">Opt in to meet new friends</button>')+'</div>';
   var joined=c.members.filter(function(x){return x.status==='joined';}).length;
   return '<div class="handoff" style="margin-top:12px;"><span class="wbk">Your circle for this event<span class="pvtag">Preview</span></span><span class="avs" style="margin:6px 0 8px">'+c.members.map(function(x){var p=person(x.id);return '<span class="av" style="background:'+p.c+'">'+p.in+'</span>';}).join('')+'</span>'+
     c.members.map(function(x){return person(x.id).nm;}).join(', ')+' · '+joined+' of '+c.members.length+' joined.<button class="btn ghost" style="margin-top:9px" onclick="openCircle(curOuting)">Open circle</button></div>';
