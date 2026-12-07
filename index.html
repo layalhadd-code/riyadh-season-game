@@ -347,6 +347,8 @@ span.chip{cursor:default}
 .sheet a:hover{background:var(--raised)}
 .sheet a .n{color:var(--mut2);font-size:12.5px}
 .sheet .btn{margin-top:12px}
+.sheet a.btn{justify-content:center;padding:15px 16px;font-size:15.5px;border-radius:var(--r)}
+.sheet a.btn.wa:hover{background:var(--wa)}
 .wahead{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink);margin:6px 12px 2px}
 .wasub{color:var(--mut);font-size:12.5px;margin:0 12px 8px;line-height:1.4}
 .warow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--ink)}
@@ -416,6 +418,27 @@ span.chip{cursor:default}
 .vnote a{color:var(--pink2);cursor:pointer}
 .demoswitch{margin:20px 0 2px;font-size:12.5px;color:var(--mut2);text-align:center;line-height:1.5}
 .bk .rm{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pvbanner{background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.4;margin:0 0 12px}
+.pvbanner b{font-weight:600}
+.stb{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4;margin:12px 0 0;background:var(--raised);color:var(--text)}
+.stb b{font-weight:600;color:var(--ink)}
+.stb.warn{background:var(--amber-soft);color:var(--amber)}
+.stb.warn b{color:var(--amber)}
+.stb.ok{background:var(--green-soft);color:var(--green)}
+.stb.ok b{color:var(--green)}
+.nxl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;counter-reset:nx}
+.nxl li{position:relative;padding-left:32px;min-height:22px;font-size:13px;line-height:1.4;counter-increment:nx}
+.nxl li::before{content:counter(nx);position:absolute;left:0;top:-1px;width:22px;height:22px;border-radius:50%;background:var(--raised);color:var(--ink);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.nxl li.done::before{content:"✓";background:var(--green-soft);color:var(--green)}
+.nxl li.now::before{background:var(--pink);color:#fff}
+.nxn{font-size:12.5px;color:var(--mut);line-height:1.4;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.actionbar .btn+.btn{margin-top:8px}
+.pvtag{display:inline-block;background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;vertical-align:middle;margin-left:6px;letter-spacing:0}
+.nfrow{display:flex;gap:10px;margin-top:12px}
+.nfrow label{flex:1;min-width:0;font-size:12px;color:var(--mut)}
+.nfrow label.sm{flex:0 0 92px}
+.nfrow .pvname{margin-top:5px;padding:11px 12px}
+.nfp .chips{margin-top:10px}
 .bk.done h3{color:var(--green)}
 .tixrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px;border-bottom:1px solid var(--line)}
 .tixrow b{display:block;color:var(--ink);font-size:15px;font-weight:600}
@@ -597,6 +620,12 @@ a.btn.off{background:var(--raised);color:var(--mut2)}
         <div class="h1">Winter plans</div>
         <div class="lead">Yours, and the ones friends invited you to. Tap a plan to open it.</div>
         <div id="hubList"></div>
+        <div class="subh">Going solo sometimes?<span class="pvtag">Preview</span></div>
+        <div class="ncard">
+          <div class="c"><h3>Open to meeting a new friend</h3><div class="sub">List me so members who share my taste can invite me to a gathering. They see your first name, age, gender and interests. Your number stays private.</div></div>
+          <button class="switch" id="pubBtn" onclick="togglePublic()" role="switch" aria-checked="false" aria-label="Open to meeting a new friend"></button>
+        </div>
+        <div id="nfProfile"></div>
         <div id="aiCard"></div>
       </div>
       <div class="actionbar" id="hubBar"></div>
@@ -608,6 +637,7 @@ a.btn.off{background:var(--raised);color:var(--mut2)}
         <div class="backlink" onclick="go('timeline')">‹ Back to winter plans</div>
         <div class="h1" id="shTitle">Invite friends to your winter</div>
         <div class="lead" id="shLead"></div>
+        <div id="shareStatus"></div>
         <div class="subh" style="margin-top:4px">Your first name</div>
         <input class="pvname" id="shName" placeholder="So friends know who it’s from" maxlength="24" autocomplete="given-name" oninput="setName(this.value);renderSharePreview()">
         <div class="friendview" style="margin-top:14px">
@@ -618,11 +648,47 @@ a.btn.off{background:var(--raised);color:var(--mut2)}
             <span class="lk"><b id="shLink"></b><span>Tap to answer · in, maybe or can’t</span></span>
           </div>
         </div>
-        <div id="shareStatus"></div>
-        <div class="handoff" style="margin-top:12px"><span class="wbk">How it works</span>Friends open your link, answer <b>I’m in / Maybe / Can’t</b> on each outing, and send their answers back to you on WhatsApp. Tap the link in their reply and their answers appear on your plan.</div>
+        <div id="shareHow"></div>
         <button class="btn ghost" onclick="copyPlanLink()">Copy the link instead</button>
       </div>
-      <div class="actionbar"><a class="btn wa" id="shareBtn" href="#" target="_blank" rel="noopener" onclick="return doShare(event)"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Send on WhatsApp</a></div>
+      <div class="actionbar"><button class="btn primary" id="shDone" hidden onclick="go('timeline')">Done, back to my plan</button><a class="btn wa" id="shareBtn" href="#" target="_blank" rel="noopener" onclick="return doShare(event)"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> <span id="shareBtnLab">Send on WhatsApp</span></a></div>
+    </section>
+
+    <!-- NEW FRIENDS (preview): members who are going and share your taste -->
+    <section class="screen" data-s="gomatch">
+      <div class="body">
+        <div class="backlink" onclick="openOuting(curOuting)">‹ Back to the plan</div>
+        <div class="pvbanner"><b>Preview.</b> These are sample members. Matching with real webook members opens once the planner is connected to webook accounts.</div>
+        <div id="gmFor" style="color:var(--pink2);font-size:12.5px;font-weight:600"></div>
+        <div class="h1" style="margin-top:2px">Meet new friends who’re going</div>
+        <div class="lead">None of your friends can make it? Invite a few members who are going and share your taste. Pick two or more and it’s a small gathering, not a one-to-one.</div>
+        <div class="mstat" id="gmScanBox"><h3>Finding people going</h3><p>Looking at members attending this event.</p><div style="margin-top:8px" id="gmScan"></div></div>
+        <div id="gmResult" hidden>
+          <div class="chips" id="gmFilter" style="margin-bottom:12px"></div>
+          <div id="gmCands"></div>
+          <div class="feed">Ranked by overlap with you: shared interests 50% · events you both picked 30% · age 20%.</div>
+        </div>
+      </div>
+      <div class="actionbar"><button class="btn primary" id="gmBtn" disabled onclick="createCircle()">Pick who to invite</button></div>
+    </section>
+
+    <!-- CIRCLE (preview): the group created for a new-friends gathering -->
+    <section class="screen" data-s="together">
+      <div class="body">
+        <div class="backlink" onclick="openOuting(curOuting)">‹ Back to the plan</div>
+        <div class="pvbanner"><b>Preview.</b> Sample members, so no real invitations are sent yet.</div>
+        <div class="badge g">Circle created</div>
+        <div id="tgFor" style="color:var(--pink2);font-size:12.5px;font-weight:600"></div>
+        <div class="h1" style="margin-top:2px">Your circle</div>
+        <div class="lead" id="tgLead"></div>
+        <div class="subh" style="margin-top:8px">In this circle</div>
+        <div id="tgMembers"></div>
+        <button class="btn ghost" style="margin-top:14px" onclick="openGoMatch()">Invite more people</button>
+        <div class="handoff" style="margin-top:14px"><span class="wbk">What happens next</span>
+          <b>1.</b> Everyone who joins buys their own seat on webook.<br><b>2.</b> The circle chat opens once two of you have booked, so you meet as a group.<br><b>3.</b> Verified accounts, public venue. Phone numbers stay private.
+        </div>
+      </div>
+      <div class="actionbar" id="tgBar"></div>
     </section>
 
     <!-- 5 OUTING (invite + commit, mapped) -->
@@ -937,6 +1003,10 @@ var LOCK={};       /* eventId -> true once that outing has been sent to friends,
 var TIX={};        /* eventId -> how many tickets I'm booking for that outing */
 var BOOKED_ADD={}; /* 'outingId|addonId' -> true once I say I've booked that add-on */
 var SAVED_PLAN=[]; /* [[eventId,iso,src]] as last saved */
+/* preview features (sample members until the planner is connected to webook accounts) */
+var publicMatch=false;          /* "open to meeting a new friend" */
+var NF={age:0,g:''};            /* what I'd show other members: age and gender, typed by me */
+var CIRCLES={};                 /* eventId -> {members:[{id,status:'invited'|'joined'}]} */
 var shareCtx=null,curOuting=null,hubOpen=null,hubAnim=null,planDirty=false;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function initials(n){n=(n||"").trim();if(!n)return "ME";var p=n.split(/\s+/);return (p.length>1?(p[0][0]+p[1][0]):n.slice(0,2)).toUpperCase();}
@@ -956,7 +1026,7 @@ var STORE_KEY='wbk-winter-planner-v1';
 function save(){
   try{localStorage.setItem(STORE_KEY,JSON.stringify({name:USER_NAME,pid:PLAN_ID,shared:SHARED,loc:USER_LOC,sel:SELECTED,sw:SWIPES,days:freeDays,times:bestTimes,
     ovr:PLAN_OVR,combo:COMBO,booked:BOOKED,votes:VOTES,inv:INVITES,built:planBuilt,tut:tutSeen,
-    plan:OUTINGS.map(function(o){return [o.ev,o.iso,o.src];}),lock:LOCK,tix:TIX,badd:BOOKED_ADD}));}catch(e){}
+    plan:OUTINGS.map(function(o){return [o.ev,o.iso,o.src];}),lock:LOCK,tix:TIX,badd:BOOKED_ADD,pub:publicMatch,nf:NF,circ:CIRCLES}));}catch(e){}
 }
 function isIso(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'');}
 function load(){
@@ -977,6 +1047,10 @@ function load(){
   TIX=evMap(d.tix,function(v){return v===Math.floor(v)&&v>=1&&v<=20;});
   BOOKED_ADD={};Object.keys(d.badd||{}).forEach(function(k){var p=k.split('|');if(p.length===2&&ev(p[0])&&ev(p[1])&&d.badd[k]===true)BOOKED_ADD[k]=true;});
   SAVED_PLAN=(Array.isArray(d.plan)?d.plan:[]).filter(function(x){return Array.isArray(x)&&ev(x[0])&&isIso(x[1]);}).slice(0,20);
+  publicMatch=!!d.pub;
+  var nf=d.nf||{};NF={age:(nf.age===Math.floor(nf.age)&&nf.age>=18&&nf.age<=99)?nf.age:0,g:/^(f|m)$/.test(nf.g||'')?nf.g:''};
+  CIRCLES={};Object.keys(d.circ||{}).forEach(function(k){var c=d.circ[k];if(!ev(k)||!c||!Array.isArray(c.members))return;
+    var ms=c.members.filter(function(x){return x&&person(x.id);}).map(function(x){return {id:x.id,status:x.status==='joined'?'joined':'invited'};});if(ms.length)CIRCLES[k]={members:ms};});
   return true;
 }
 
@@ -1035,9 +1109,9 @@ function planUrl(only){
 function replyUrl(pl,a){return baseUrl()+'#r='+(packReply(pl,a)||b64e({v:1,i:pl.id,n:USER_NAME,a:a}));}
 function shareText(only){
   var link=planUrl(only);
-  if(only)return 'Let’s do '+only.t+' on '+only.d+' at '+only.venue+'! Tell me if you’re in 👇\n'+link;
+  if(only)return 'Let’s do '+only.t+' on '+only.d+' at '+only.venue+'! Open the link, answer, then tap “Send my answers” so I get it 👇\n'+link;
   var list=planOutings(),top=list.slice(0,12).map(function(o){return '• '+o.d+' — '+o.t;}).join('\n');
-  return 'I planned our winter on webook 🎉 '+list.length+' outing'+(list.length>1?'s':'')+', '+seasonSpan()+':\n'+top+(list.length>12?'\n…and '+(list.length-12)+' more.':'')+'\nOpen my plan and tell me which ones you’re in for 👇\n'+link;
+  return 'I planned our winter on webook 🎉 '+list.length+' outing'+(list.length>1?'s':'')+', '+seasonSpan()+':\n'+top+(list.length>12?'\n…and '+(list.length-12)+' more.':'')+'\nOpen my plan, answer for each one, then tap “Send my answers” so I get them 👇\n'+link;
 }
 function readLink(){
   var m=/[#&]([pr])=([A-Za-z0-9_.\-]+)/.exec(location.hash||'')||/[?&]([pr])=([A-Za-z0-9_.\-]+)/.exec(location.search||'');
@@ -1165,12 +1239,13 @@ function thumbHtml(o,cls){return o.img?'<div class="'+cls+' photo" style="backgr
 function money(n){return (Math.round(n*100)/100).toLocaleString('en-US');}
 function comboOf(o){return (COMBO[o.id]||[]).map(ev).filter(Boolean);}
 function seatPrice(o){return (o.price||0)+comboOf(o).reduce(function(s,e){return s+(e.p||0);},0);}
-function tallyHtml(o){var i=votersFor(o,'in').length,mb=votersFor(o,'maybe').length;if(!i&&!mb)return '';return '<span class="tally">'+[i?i+' in':'',mb?mb+' maybe':''].filter(Boolean).join(' · ')+'</span>';}
+function tallyHtml(o){var i=votersFor(o,'in').length,mb=votersFor(o,'maybe').length;if(!i&&!mb)return CIRCLES[o.id]?'<span class="tally">Circle of '+(CIRCLES[o.id].members.length+1)+'</span>':'';return '<span class="tally">'+[i?i+' in':'',mb?mb+' maybe':''].filter(Boolean).join(' · ')+'</span>';}
 function shortDay(s){var d=fromIso(s);return d.getDate()+' '+MO[d.getMonth()];}
 function rangeText(items){if(!items.length)return '';var a=items[0].iso,b=items[items.length-1].iso;return a===b?shortDay(a):shortDay(a)+' to '+shortDay(b);}
 function respCardHtml(){
   var resp=respondedFriends();
-  if(!resp.length)return '<div class="handoff"><span class="wbk">Going with friends?</span>'+(SHARED?'Your link is out. When a friend replies on WhatsApp, tap the link in their message and their answers show up here.':'Send your winter to your WhatsApp groups. Friends answer in, maybe or can’t on each outing and send their answers back to you.')+'</div>';
+  if(!resp.length&&!SHARED)return '<div class="handoff"><span class="wbk">Going with friends?</span>'+(SHARED?'':'Send your winter to your WhatsApp groups. Friends answer in, maybe or can’t on each outing and send their answers back to you.')+'</div>';
+  if(SHARED&&!resp.length)return '<div class="handoff"><span class="wbk">Waiting for your friends’ answers</span><ol class="nxl"><li class="done">Your invite went out on WhatsApp.</li><li class="now">Your friend answers, then taps <b>Send my answers</b>. You get a WhatsApp message from them.</li><li>Tap the link in that message. Their answer shows up here.</li></ol><div class="nxn">'+WAIT_NOTE+'</div><button class="btn ghost" style="margin-top:10px" onclick="openShare()">Send it again</button></div>';
   var lines=[];
   planOutings().forEach(function(o){var vs=VOTES[o.id]||{};Object.keys(vs).forEach(function(n){lines.push({n:n,v:vs[n],o:o});});});
   var LBL={'in':'is in for',maybe:'is a maybe for',out:'can’t make'},ICO={'in':'<i class="dot in"></i>',maybe:'<i class="dot maybe"></i>',out:'<i class="dot"></i>'};
@@ -1206,7 +1281,9 @@ function invite(id){return INVITES.filter(function(p){return p.id===id;})[0]||nu
 function friendPlanHtml(pl){
   var who=esc(pl.n),items=planItems(pl),ans=items.filter(function(o){return pl.my[o.id];}).length;
   if(!items.length)return '<div class="handoff">Everything on this plan has already happened.<button class="btn ghost" style="margin-top:10px" onclick="removeInvite(\''+pl.id+'\')">Remove this plan</button></div>';
-  var h='<div class="vnote" style="margin:12px 0 0">'+who+' invited you. Answer for the nights you’re in for, then send your answers back.</div>';
+  var h=!ans?'<div class="stb"><b>'+who+' invited you.</b> Tap an answer below, then tap <b>Send my answers</b>. It opens WhatsApp with your answers for '+who+'.</div>'
+    :(pl.sent?'<div class="stb ok"><b>WhatsApp opened with your answers.</b> Make sure the message went to '+who+'. They see your answers once they tap the link in it.</div>'
+      :'<div class="stb warn"><b>Not sent yet.</b> '+who+' can’t see your answer'+(ans>1?'s':'')+' until you tap <b>Send my answers</b> below.</div>');
   h+=items.map(function(o){
     var v=pl.my[o.id];
     function b(k,lab){return '<button class="vb '+k+(v===k?' on':'')+'" onclick="setVote(\''+pl.id+'\',\''+o.id+'\',\''+k+'\')">'+lab+'</button>';}
@@ -1214,15 +1291,15 @@ function friendPlanHtml(pl){
       '<div class="vbtns">'+b('in','I’m in')+b('maybe','Maybe')+b('out','Can’t')+'</div>'+
       (v==='in'?'<div class="vnote">You’re in. <a href="'+esc(o.url)+'" target="_blank" rel="noopener">Book your seat on webook</a>'+o.combo.map(function(e){return ' · <a href="'+esc(e.url)+'" target="_blank" rel="noopener">Book '+e.t+'</a>';}).join('')+'</div>':'')+'</div>';
   }).join('');
-  h+='<div class="replybox">'+(USER_NAME?'':'<input class="pvname" id="rn-'+pl.id+'" placeholder="Your first name" maxlength="24" autocomplete="given-name">')+
-    '<a class="btn wa'+(ans?'':' off')+'" href="'+(USER_NAME&&ans?esc(waUrl(replyText(pl))):'#')+'" target="_blank" rel="noopener" onclick="return sendReply(event,\''+pl.id+'\')"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Send my answers to '+who+'</a>'+
-    '<div class="vnote" style="text-align:center">'+(pl.sent?'Answers sent. Change one and send again any time.':'Your answers go to '+who+' as a WhatsApp message.')+' <a onclick="removeInvite(\''+pl.id+'\')">Remove this plan</a></div></div>';
+  h+='<div class="replybox"><div class="vnote" style="text-align:center;margin-top:0">'+(pl.sent?'Change an answer and send again any time.':'Your answers go to '+who+' as a WhatsApp message.')+' <a onclick="removeInvite(\''+pl.id+'\')">Remove this plan</a></div></div>';
   return h;
 }
 function setVote(pid,id,k){
   var pl=invite(pid);if(!pl)return;
+  var first=!Object.keys(pl.my).length;
   if(pl.my[id]===k)delete pl.my[id];else pl.my[id]=k;
   pl.sent=false;save();renderTimeline();
+  if(first&&pl.my[id])toast('Saved. Now tap Send my answers so '+pl.n+' sees it');
 }
 function replyText(pl){
   var items=planItems(pl),g={'in':[],maybe:[],out:[]},a={};
@@ -1230,13 +1307,24 @@ function replyText(pl){
   var link=replyUrl(pl,a);
   return USER_NAME+'’s answers for your winter plan:'+(g['in'].length?'\n✅ In: '+g['in'].join(', '):'')+(g.maybe.length?'\n🤔 Maybe: '+g.maybe.join(', '):'')+(g.out.length?'\n❌ Can’t: '+g.out.join(', '):'')+'\nTap to add my answers to your plan 👇\n'+link;
 }
-function sendReply(e,pid){
+function sendBtnHtml(pl,inSheet){
+  var ans=planItems(pl).some(function(o){return pl.my[o.id];});
+  return '<a class="btn wa'+(ans?'':' off')+'" href="'+(USER_NAME&&ans?esc(waUrl(replyText(pl))):'#')+'" target="_blank" rel="noopener" onclick="return sendReply(event,\''+pl.id+'\','+(inSheet?1:0)+')"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Send my answers to '+esc(pl.n)+'</a>';
+}
+/* the reply needs a first name; when there is none yet, ask for it in a sheet whose own button sends */
+function askReplyName(pl){
+  showAct('<h4>Your first name</h4><div class="wasub" style="margin-bottom:10px">So '+esc(pl.n)+' knows who answered.</div>'+
+    '<input class="pvname" id="rn-'+pl.id+'" placeholder="Your first name" maxlength="24" autocomplete="given-name">'+
+    '<div style="margin-top:12px">'+sendBtnHtml(pl,true)+'</div><button class="btn ghost" style="margin-top:8px" onclick="closeAct()">Not now</button>');
+  var box=document.getElementById('rn-'+pl.id);if(box)setTimeout(function(){box.focus();},80);
+}
+function sendReply(e,pid,inSheet){
   var pl=invite(pid),box=document.getElementById('rn-'+pid);
   if(!pl){e.preventDefault();return false;}
-  if(!planItems(pl).some(function(o){return pl.my[o.id];})){e.preventDefault();toast('Answer at least one outing first');return false;}
-  if(box)setName(box.value);
-  if(!USER_NAME){e.preventDefault();toast('Add your first name so '+pl.n+' knows who answered');if(box)box.focus();return false;}
-  e.currentTarget.href=waUrl(replyText(pl));pl.sent=true;save();setTimeout(renderTimeline,600);
+  if(!planItems(pl).some(function(o){return pl.my[o.id];})){e.preventDefault();toast('Tap an answer first: I’m in, Maybe or Can’t');return false;}
+  if(inSheet&&box)setName(box.value);
+  if(!USER_NAME){e.preventDefault();if(inSheet){toast('Add your first name so '+pl.n+' knows who answered');if(box)box.focus();}else askReplyName(pl);return false;}
+  e.currentTarget.href=waUrl(replyText(pl));pl.sent=true;save();if(inSheet)closeAct();setTimeout(renderTimeline,600);
   return true;
 }
 function removeInvite(pid){INVITES=INVITES.filter(function(p){return p.id!==pid;});if(hubOpen===pid)hubOpen=null;save();renderTimeline();toast('Plan removed from this device');}
@@ -1246,7 +1334,7 @@ function toggleHub(k){
   if(el&&b&&hubOpen&&b.scrollTo)b.scrollTo({top:Math.max(0,el.offsetTop-b.offsetTop-8),behavior:'smooth'});
 }
 function renderTimeline(){
-  renderAiCard();
+  renderAiCard();renderNf();
   var mine=planOutings(),resp=respondedFriends().length,chev='<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg>';
   function card(key,av,title,sub,flag,body){
     var open=hubOpen===key;
@@ -1259,12 +1347,17 @@ function renderTimeline(){
     var items=planItems(pl),ans=items.filter(function(o){return pl.my[o.id];}).length,ins=items.filter(function(o){return pl.my[o.id]==='in';}).length;
     h+=card(pl.id,'<span class="pav" style="background:'+colorFor(pl.n)+'">'+esc(initials(pl.n))+'</span>',esc(pl.n)+'’s plan',
       items.length?items.length+' outing'+(items.length>1?'s':'')+' · '+rangeText(items)+(ans?' · in for '+ins:''):'Nothing upcoming',
-      items.length&&!ans?'New':'',function(){return friendPlanHtml(pl);});
+      items.length&&!ans?'New':(ans&&!pl.sent?'Not sent':''),function(){return friendPlanHtml(pl);});
   });
   if(!INVITES.length)h+='<div class="hubnote">When a friend sends you their plan on WhatsApp, open the link and it appears here.</div>';
   document.getElementById('hubList').innerHTML=h;
-  document.getElementById('hubBar').innerHTML=mine.length?'<button class="btn wa" onclick="openShare()"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Invite friends to my plan</button>'
+  var own=mine.length?'<button class="btn wa" onclick="openShare()"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Invite friends to my plan</button>'
     :'<button class="btn primary" onclick="go(\'interests\')">Build my winter plan</button>';
+  /* a friend's plan is open and its answers haven't gone out: sending them is the one thing to do next.
+     With no plan of their own, an unsent invite takes the bar even when its card is closed. */
+  var cur=invite(hubOpen)||(mine.length?null:INVITES.filter(function(p){return !p.sent&&planItems(p).length;})[0]);
+  if(cur&&!planItems(cur).length)cur=null;
+  document.getElementById('hubBar').innerHTML=(cur&&!cur.sent)?sendBtnHtml(cur):own;
 }
 function renderAiCard(){
   var w=document.getElementById('aiCard');if(!w)return;if(!PLAN_META||!planOutings().length){w.innerHTML='';return;}
@@ -1279,7 +1372,17 @@ function renderAiCard(){
 }
 
 /* ===== invite friends: a real WhatsApp message carrying the plan ===== */
-function openShare(id){shareCtx=id?outing(id):null;go('share');}
+var sharedNow=false;
+function openShare(id){shareCtx=id?outing(id):null;sharedNow=false;go('share');}
+/* the three steps an answer takes to reach the planner. stage 0 = nothing sent yet, 1 = invite sent, waiting */
+function stepsHtml(stage){
+  var one=!!shareCtx;
+  return '<ol class="nxl">'+
+    '<li class="'+(stage?'done':'now')+'">'+(stage?'Your invite went out on WhatsApp.':'You send your invite to a WhatsApp chat or group.')+'</li>'+
+    '<li class="'+(stage?'now':'')+'">Your friend opens the link, taps <b>I’m in / Maybe / Can’t</b>, then taps <b>Send my answers</b>. That sends you a WhatsApp message.</li>'+
+    '<li>You tap the link in their message. Their answer shows on your plan'+(one?' and on this event':'')+'.</li></ol>';
+}
+var WAIT_NOTE='Answers reach you by WhatsApp message, not on their own. If a friend says they answered and you see nothing, they haven’t tapped <b>Send my answers</b> yet, or you haven’t tapped the link they sent.';
 function renderShare(){
   var o=shareCtx,el=document.getElementById('shName');
   document.getElementById('shTitle').textContent=o?'Invite friends to '+o.t:'Invite friends to your winter';
@@ -1293,7 +1396,15 @@ function renderSharePreview(){
   document.getElementById('shMsg').innerHTML=esc(txt.slice(0,cut)).replace(/\n/g,'<br>');
   document.getElementById('shLink').textContent=txt.slice(cut+1).replace(/^https?:\/\//,'');
   var sb=document.getElementById('shareBtn');if(sb)sb.href=(USER_NAME&&planOutings().length)?waUrl(txt):'#';
-  document.getElementById('shareStatus').innerHTML=SHARED?'<div class="badge g" style="margin:12px 0 0">✓ Shared '+SHARED+'×</div>':'';
+  var st=document.getElementById('shareStatus'),how=document.getElementById('shareHow'),done=document.getElementById('shDone'),lab=document.getElementById('shareBtnLab');
+  st.innerHTML=sharedNow?'<div class="handoff" style="margin:0 0 14px"><span class="wbk">Sent. What happens next</span>'+stepsHtml(1)+'<div class="nxn">'+WAIT_NOTE+'</div></div>':'';
+  how.innerHTML=sharedNow?'':'<div class="handoff" style="margin-top:12px"><span class="wbk">How it works</span>'+stepsHtml(0)+'</div>';
+  if(done)done.hidden=!sharedNow;
+  if(lab)lab.textContent=sharedNow?'Send to another chat':'Send on WhatsApp';
+}
+function afterShared(){
+  sharedNow=true;renderSharePreview();
+  var b=document.querySelector('.screen[data-s="share"] .body');if(b)b.scrollTop=0;
 }
 function lockShared(){(shareCtx?[shareCtx]:planOutings()).forEach(function(o){LOCK[o.id]=true;});}
 function needName(){
@@ -1304,7 +1415,7 @@ function needName(){
 function doShare(e){
   if(!planOutings().length){e.preventDefault();toast('Build your plan first');return false;}
   if(!needName()){e.preventDefault();return false;}
-  e.currentTarget.href=waUrl(shareText(shareCtx));lockShared();SHARED++;save();setTimeout(renderSharePreview,600);
+  e.currentTarget.href=waUrl(shareText(shareCtx));lockShared();SHARED++;save();setTimeout(afterShared,600);
   return true;
 }
 function copyPlanLink(){
@@ -1313,7 +1424,7 @@ function copyPlanLink(){
   var link=planUrl(shareCtx);
   function fallback(){showAct('<h4>Your link</h4><div class="acttitle" style="font-size:13.5px;font-weight:400;word-break:break-all;user-select:all;-webkit-user-select:all">'+esc(link)+'</div><div class="wasub" style="margin-top:8px">Press and hold to copy it.</div><button class="btn ghost" style="margin-top:10px" onclick="closeAct()">Done</button>');}
   lockShared();save();
-  try{navigator.clipboard.writeText(link).then(function(){SHARED++;save();renderSharePreview();toast('Link copied');},fallback);}catch(x){fallback();}
+  try{navigator.clipboard.writeText(link).then(function(){SHARED++;save();afterShared();toast('Link copied. Paste it in a chat');},fallback);}catch(x){fallback();}
 }
 
 /* ===== cover ===== */
@@ -1391,7 +1502,7 @@ function openCancel(){
     (o.state==='booked'?' This does not cancel your webook booking; do that on webook.com.':'')+'</div>'+
     '<button class="btn danger" style="margin-top:12px" onclick="doCancel()">Yes, remove it</button><button class="btn ghost" style="margin-top:10px" onclick="closeAct()">Keep it</button>');
 }
-function doCancel(){var o=curOuting,i=OUTINGS.indexOf(o);if(i>=0)OUTINGS.splice(i,1);PLAN_OVR.cancelled[o.id]=1;delete VOTES[o.id];delete COMBO[o.id];delete BOOKED[o.id];delete LOCK[o.id];delete TIX[o.id];Object.keys(BOOKED_ADD).forEach(function(k){if(k.indexOf(o.id+'|')===0)delete BOOKED_ADD[k];});save();closeAct();toast(o.t+' removed from your winter');go('timeline');}
+function doCancel(){var o=curOuting,i=OUTINGS.indexOf(o);if(i>=0)OUTINGS.splice(i,1);PLAN_OVR.cancelled[o.id]=1;delete VOTES[o.id];delete COMBO[o.id];delete BOOKED[o.id];delete LOCK[o.id];delete TIX[o.id];delete CIRCLES[o.id];Object.keys(BOOKED_ADD).forEach(function(k){if(k.indexOf(o.id+'|')===0)delete BOOKED_ADD[k];});save();closeAct();toast(o.t+' removed from your winter');go('timeline');}
 
 /* ===== one outing: who's coming, and booking on webook ===== */
 function openOuting(o){curOuting=o;renderOuting();go('outing');}
@@ -1417,14 +1528,14 @@ function renderOuting(){
   var h=(booked?'<div class="badge g">✓ You booked this</div>':'')+'<div class="lead" style="margin-top:0">'+o.why+' '+(o.price?'From SAR '+money(o.price)+' on webook.com.':'See the price on webook.com.')+'</div>';
   if(!tot){
     h+='<div class="invite"><div style="font-weight:600;font-size:15px">Who’s coming?</div>'+
-      '<div class="msg">'+(SHARED?'No answers for this one yet. Send it again to remind your friends.':'Invite friends to this event on WhatsApp. They answer in, maybe or can’t.')+'</div>'+
+      '<div class="msg">'+(SHARED?'No answers for this one yet. A friend’s answer shows here after they tap <b>Send my answers</b> and you tap the link in the WhatsApp message they send you.':'Invite friends to this event on WhatsApp. They answer in, maybe or can’t.')+'</div>'+
       '<button class="btn wa" onclick="openShare(curOuting.id)"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Invite friends to this event</button></div>';
   }else{
     h+='<div class="proglab"><b>'+(ins.length+1)+' going</b><span style="color:var(--mut)">you + '+ins.length+' of '+tot+' who answered</span></div><div class="prog"><span style="width:'+Math.round(ins.length/tot*100)+'%"></span></div>'+
       voteRow('', 'you', true)+ins.map(function(n){return voteRow(n,'in');}).join('')+mbs.map(function(n){return voteRow(n,'maybe');}).join('')+outs.map(function(n){return voteRow(n,'out');}).join('')+
       '<button class="btn ghost" style="margin-top:10px" onclick="openShare(curOuting.id)"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Invite more friends to this event</button>';
   }
-  body.innerHTML=h;
+  body.innerHTML=h+circleCardHtml(o);
   body.insertAdjacentHTML('beforeend',bookingHTML()+outingAddonHTML()+manageHTML());
   var steps=bookSteps(o),next=steps.filter(function(x){return !x.done;})[0];
   bar.innerHTML=next?'<a class="btn primary" target="_blank" rel="noopener" href="'+esc(next.e.url)+'">'+(steps.length>1?'Book '+(steps.indexOf(next)+1)+' of '+steps.length+': '+next.e.t:'Book on webook')+'</a>'+
@@ -1517,6 +1628,123 @@ function removeAddon(id){
   save();renderOuting();toast('Removed from this outing');
 }
 
+/* ===== PREVIEW: public listing, and matching by interests and demographics =====
+   The members below are samples. Real matching needs webook accounts (age and gender from the profile, who is going to what)
+   and a place on webook's side to store who is listed. Everything about me (interests, picks, age, gender) is my own real input. */
+var POOL=[
+ {id:"u1",in:"RA",nm:"Rakan",age:28,c:"#5aa9ff",gender:"m",picks:["rs-six-kings","rs-wwe","rs-zodiac"],layers:["majors","combat","dining"]},
+ {id:"u2",in:"HA",nm:"Hanan",age:26,c:"#6ee7b7",gender:"f",picks:["rs-elissa-wael","rs-tamer-ashour","rs-jackie"],layers:["arabic-music","dining","culture"]},
+ {id:"u3",in:"AM",nm:"Ammar",age:31,c:"#ffd166",gender:"m",picks:["rs-wwe","rs-battle-kart","wb-standup"],layers:["combat","battle","comedy"]},
+ {id:"u4",in:"LI",nm:"Lina",age:27,c:"#c4a7ff",gender:"f",picks:["rs-zodiac","rs-toy-shop","rs-elissa-wael"],layers:["dining","theatre","arabic-music"]},
+ {id:"u5",in:"MI",nm:"Mishal",age:33,c:"#ff9ecb",gender:"m",picks:["rs-six-kings","rs-zodiac","rs-meta-world"],layers:["majors","gaming","dining"]},
+ {id:"u6",in:"SA",nm:"Sara",age:30,c:"#8be0ff",gender:"f",picks:["rs-toy-shop","wb-improv","rs-eldest"],layers:["comedy","theatre","cafes"]},
+ {id:"u7",in:"KH",nm:"Khalid",age:24,c:"#f5a623",gender:"m",picks:["rs-battle-kart","rs-al-hisn-maze","rs-black-tomb"],layers:["battle","escape","gaming"]},
+ {id:"u8",in:"NO",nm:"Nouf",age:29,c:"#b9a6ff",gender:"f",picks:["rs-tamer-ashour","rs-miraq","rs-pinocchio"],layers:["arabic-music","escape","dining"]}
+];
+function person(id){return POOL.filter(function(c){return c.id===id;})[0];}
+function genderWord(g){return g==='f'?'Female':(g==='m'?'Male':'');}
+/* my side of the match: the interests the planner has learned, and the events I liked, planned or booked */
+function myLayers(){var w=tasteProfile(),top=Object.keys(w).filter(function(k){return w[k]>0&&BYKEY[k];}).sort(function(a,b){return w[b]-w[a];}).slice(0,4);return top.length?top:SELECTED.slice(0,4);}
+function myPicks(){var p={};Object.keys(SWIPES).forEach(function(k){if(SWIPES[k]==='yes')p[k]=1;});Object.keys(BOOKED).forEach(function(k){p[k]=1;});planOutings().forEach(function(o){p[o.id]=1;});return Object.keys(p);}
+function scoreCandidate(c){
+  var mine=myLayers(),picks=myPicks();
+  var sharedLayers=c.layers.filter(function(k){return mine.indexOf(k)>=0;}),uni={};mine.concat(c.layers).forEach(function(k){uni[k]=1;});
+  var inter=Math.round(sharedLayers.length/(Object.keys(uni).length||1)*100);
+  var sharedEv=c.picks.filter(function(k){return picks.indexOf(k)>=0&&ev(k);}),evs=Math.min(100,sharedEv.length*50);
+  var age=NF.age?Math.max(0,100-Math.abs(NF.age-c.age)*10):50;
+  return {c:c,overall:Math.round(.5*inter+.3*evs+.2*age),sharedLayers:sharedLayers,sharedEv:sharedEv.map(function(k){return ev(k).t;})};
+}
+function matchList(){return POOL.map(scoreCandidate).sort(function(a,b){return b.overall-a.overall;}).slice(0,5);}
+function interestChips(keys,shared){return keys.filter(function(k){return BYKEY[k];}).map(function(k){return '<span class="sgtag'+(shared&&shared.indexOf(k)>=0?' hit':'')+'">'+BYKEY[k].label+'</span>';}).join('');}
+
+/* ----- public listing: what other members would see about me ----- */
+function togglePublic(){publicMatch=!publicMatch;save();renderNf();toast(publicMatch?'You’re open to meeting new friends. Your number stays private':'Hidden. You won’t be suggested as a new friend');}
+function setNfAge(v){var n=parseInt(v,10);NF.age=(n>=18&&n<=99)?n:0;save();renderNfHead();}
+function setNfGender(g){NF.g=NF.g===g?'':g;save();renderNf();}
+function nfLine(){return [NF.age?String(NF.age):'',genderWord(NF.g)].filter(Boolean).join(' · ')||'Add your age and gender';}
+function renderNfHead(){var a=document.getElementById('nfAv'),n=document.getElementById('nfNm'),l=document.getElementById('nfLn');if(!a||!n||!l)return;a.textContent=USER_NAME?initials(USER_NAME):'ME';n.textContent=USER_NAME||'Your first name';l.textContent=nfLine();}
+function renderNf(){
+  var b=document.getElementById('pubBtn');if(b){b.classList.toggle('on',publicMatch);b.setAttribute('aria-checked',publicMatch?'true':'false');}
+  var w=document.getElementById('nfProfile');if(!w)return;
+  if(!publicMatch){w.innerHTML='';return;}
+  var ints=myLayers();
+  w.innerHTML='<div class="nfp"><div class="cap">Your new-friend profile</div>'+
+    '<div class="hd"><span class="pav me" id="nfAv"></span><div class="nm"><b id="nfNm"></b><span class="mut" id="nfLn"></span></div></div>'+
+    '<div class="nfrow"><label>First name<input class="pvname" id="nfName" maxlength="24" autocomplete="given-name" value="'+esc(USER_NAME)+'" oninput="setName(this.value);save();renderNfHead()"></label>'+
+    '<label class="sm">Age<input class="pvname" id="nfAge" inputmode="numeric" maxlength="2" autocomplete="off" value="'+(NF.age||'')+'" oninput="setNfAge(this.value)"></label></div>'+
+    '<div class="chips"><button class="chip'+(NF.g==='f'?' on':'')+'" onclick="setNfGender(\'f\')">Female</button><button class="chip'+(NF.g==='m'?' on':'')+'" onclick="setNfGender(\'m\')">Male</button></div>'+
+    (ints.length?'<div class="signals">'+interestChips(ints)+'</div>':'<div class="vnote">Pick your interests and they show here.</div>')+
+    '<div class="vnote">Preview: this listing is saved on this device only. It goes live to other members once the planner is connected to webook accounts.</div></div>';
+  renderNfHead();
+}
+
+/* ----- new friends for one outing: a gathering, kept together as a circle ----- */
+var GOSCAN=[["","Who’s going","members attending this event"],["","Interests","matched to yours"],["","Age and gender","from each profile"],["","Safety","verified accounts · women-only option"]];
+var gmOuting=null,gmSel={},gmGender='all',tgO=null;
+function openGoMatch(){
+  gmOuting=curOuting;go('gomatch');
+  var rows=document.getElementById('gmScan');rows.innerHTML='';document.getElementById('gmResult').hidden=true;document.getElementById('gmScanBox').hidden=false;
+  document.getElementById('gmFor').textContent=gmOuting.t+' · '+gmOuting.d;
+  var b=document.getElementById('gmBtn');b.disabled=true;b.textContent='Finding people…';
+  GOSCAN.forEach(function(x,i){var el=document.createElement('div');el.className='scan';el.id='gm'+i;el.innerHTML='<div class="ic"></div><div style="flex:1">'+x[1]+'<span class="sub">'+x[2]+'</span></div><div class="spin" id="gmsp'+i+'"></div>';rows.appendChild(el);});
+  var i=0;(function step(){if(i>0){var prev=document.getElementById('gm'+(i-1));if(prev)prev.classList.add('done');var sp=document.getElementById('gmsp'+(i-1));if(sp)sp.outerHTML='<div class="tick">✓</div>';}if(i<GOSCAN.length){i++;setTimeout(step,380);}else showGoMatch();})();
+}
+function showGoMatch(){
+  gmSel={};gmGender='all';
+  var c=CIRCLES[gmOuting.id];if(c)c.members.forEach(function(x){gmSel[x.id]=true;});
+  document.getElementById('gmScanBox').hidden=true;renderGoMatch();document.getElementById('gmResult').hidden=false;
+}
+function gmPicked(){return Object.keys(gmSel).filter(function(k){return gmSel[k];});}
+function renderGoMatch(){
+  document.getElementById('gmFilter').innerHTML=[['all','Everyone'],['f','Women only'],['m','Men only']].map(function(f){return '<button class="chip'+(gmGender===f[0]?' on':'')+'" onclick="gmGender=\''+f[0]+'\';renderGoMatch()">'+f[1]+'</button>';}).join('');
+  var list=matchList().filter(function(x){return gmGender==='all'||x.c.gender===gmGender;});
+  document.getElementById('gmCands').innerHTML=list.map(function(x){
+    var c=x.c,on=!!gmSel[c.id];
+    return '<div class="cand'+(on?' on':'')+'"><div class="hd"><span class="av" style="background:'+c.c+'">'+c.in+'</span><div class="nm"><b>'+c.nm+'</b><span class="mut">'+c.age+' · '+genderWord(c.gender)+' · Sample member</span></div><div class="score"><div class="n">'+x.overall+'</div><div class="l">MATCH</div></div></div>'+
+      '<div class="signals">'+interestChips(c.layers,x.sharedLayers)+'</div>'+
+      (x.sharedEv.length?'<div class="vnote">Also picked '+x.sharedEv.slice(0,2).join(' and ')+'</div>':'')+
+      '<button class="btn '+(on?'picked':'ghost')+'" style="margin-top:12px;padding:11px" onclick="toggleGm(\''+c.id+'\')">'+(on?'✓ Invited to the gathering':'Invite')+'</button></div>';
+  }).join('')||'<div class="lead">No one in this group right now. Try “Everyone”.</div>';
+  var n=gmPicked().length,b=document.getElementById('gmBtn');
+  b.disabled=!n;b.textContent=!n?'Pick who to invite':(n===1?'Invite 1 person · add more for a gathering':'Invite '+n+' to a gathering');
+}
+function toggleGm(id){gmSel[id]=!gmSel[id];renderGoMatch();}
+/* inviting creates the circle for this outing, or adds to it */
+function createCircle(){
+  var ids=gmPicked();if(!ids.length)return;
+  var o=gmOuting,old=CIRCLES[o.id],was={};if(old)old.members.forEach(function(x){was[x.id]=x.status;});
+  var fresh=ids.filter(function(id){return !was[id];});
+  CIRCLES[o.id]={members:ids.map(function(id){return {id:id,status:was[id]||'invited'};})};
+  save();openCircle(o);
+  toast(fresh.length?fresh.length+' sample member'+(fresh.length>1?'s':'')+' added to your circle':'Circle updated');
+  /* preview only: stands in for invited members accepting on their own phones */
+  if(fresh.length)setTimeout(function(){
+    var c=CIRCLES[o.id];if(!c)return;
+    var joined=[];c.members.forEach(function(x,i){if(x.status==='invited'&&i<2){x.status='joined';joined.push(person(x.id).nm);}});
+    if(!joined.length)return;
+    save();var sc=document.querySelector('.screen.active');if(sc&&sc.dataset.s==='together'&&tgO===o)renderCircle();
+    toast(joined.join(' and ')+' joined your circle (preview)');
+  },1800);
+}
+function openCircle(o){tgO=o;curOuting=o;renderCircle();go('together');}
+function renderCircle(){
+  var o=tgO,c=CIRCLES[o.id];if(!c)return;
+  var joined=c.members.filter(function(x){return x.status==='joined';}).length,e=outingEvent(o);
+  document.getElementById('tgFor').textContent=o.t;
+  document.getElementById('tgLead').textContent=o.d+(o.tm?' · '+o.tm:'')+' · '+o.venue+'. You invited '+c.members.length+' new friend'+(c.members.length>1?'s':'')+(joined?', '+joined+' joined so far.':'. Waiting for them to join.');
+  document.getElementById('tgMembers').innerHTML='<div class="mem"><span class="av" style="background:#ff6ba8">'+esc(USER_NAME?initials(USER_NAME):'ME')+'</span><span class="nm">'+esc(USER_NAME||'You')+(USER_NAME?' (you)':'')+'<small>Started this circle</small></span><span class="st you">Host</span></div>'+
+    c.members.map(function(x){var p=person(x.id);return '<div class="mem"><span class="av" style="background:'+p.c+'">'+p.in+'</span><span class="nm">'+p.nm+'<small>'+p.age+' · '+genderWord(p.gender)+' · '+p.layers.filter(function(k){return BYKEY[k];}).slice(0,2).map(function(k){return BYKEY[k].label;}).join(', ')+'</small></span>'+(x.status==='joined'?'<span class="st in">Joined ✓</span>':'<span class="st pending">Invited</span>')+'</div>';}).join('');
+  document.getElementById('tgBar').innerHTML='<a class="btn primary" target="_blank" rel="noopener" href="'+esc(e.url)+'">Book my seat on webook'+(o.price?' · from SAR '+money(o.price):'')+'</a>';
+}
+/* on the outing: the way into a gathering, or the circle if there is one */
+function circleCardHtml(o){
+  var c=CIRCLES[o.id];
+  if(!c)return '<div class="handoff" style="margin-top:12px;"><span class="wbk">None of your friends free?<span class="pvtag">Preview</span></span>Meet new friends: invite a few members who are also going and share your taste. Invite two or more and it’s a small gathering, not a one-to-one.<button class="btn ghost" style="margin-top:9px" onclick="openGoMatch()">Find new friends for this event</button></div>';
+  var joined=c.members.filter(function(x){return x.status==='joined';}).length;
+  return '<div class="handoff" style="margin-top:12px;"><span class="wbk">Your circle for this event<span class="pvtag">Preview</span></span><span class="avs" style="margin:6px 0 8px">'+c.members.map(function(x){var p=person(x.id);return '<span class="av" style="background:'+p.c+'">'+p.in+'</span>';}).join('')+'</span>'+
+    c.members.map(function(x){return person(x.id).nm;}).join(', ')+' · '+joined+' of '+c.members.length+' joined.<button class="btn ghost" style="margin-top:9px" onclick="openCircle(curOuting)">Open circle</button></div>';
+}
+
 /* ===== swipe tutorial: two seconds, the first time ===== */
 var tutT=null;
 function hideSwipeTut(){var t=document.getElementById('swTut');if(t)t.hidden=true;clearTimeout(tutT);}
@@ -1526,7 +1754,7 @@ function showSwipeTut(){
 }
 
 /* ===== nav / ui ===== */
-var STEP={cover:"",interests:"Step 1 of 4",swipe:"Step 2 of 4",free:"Step 3 of 4",timeline:"Winter plans",share:"Invite friends",outing:"Your plan"};
+var STEP={cover:"",interests:"Step 1 of 4",swipe:"Step 2 of 4",free:"Step 3 of 4",timeline:"Winter plans",share:"Invite friends",outing:"Your plan",gomatch:"New friends · preview",together:"Your circle · preview"};
 var MAXSEL=5,MINSEL=3;
 function interestEvents(it){var pool=CATALOG.filter(function(e){return available(e)&&matchInterest(it,e);});return pool.filter(nearMe).concat(pool.filter(function(e){return !nearMe(e);}));}
 function renderHistory(){var w=document.getElementById('histStrip');if(w)w.innerHTML='';}   /* booking history arrives with webook sign-in */
@@ -1595,7 +1823,7 @@ function askReset(){
 }
 function doReset(){
   try{localStorage.removeItem(STORE_KEY);}catch(e){}
-  USER_NAME="";PLAN_ID="";SHARED=0;planBuilt=false;tutSeen=false;VOTES={};INVITES=[];BOOKED={};COMBO={};LOCK={};TIX={};BOOKED_ADD={};SAVED_PLAN=[];
+  USER_NAME="";PLAN_ID="";SHARED=0;planBuilt=false;tutSeen=false;VOTES={};INVITES=[];BOOKED={};COMBO={};LOCK={};TIX={};BOOKED_ADD={};SAVED_PLAN=[];publicMatch=false;NF={age:0,g:''};CIRCLES={};
   SELECTED=[];SWIPES={};freeDays=[];bestTimes=[];PLAN_OVR={date:{},cancelled:{}};OUTINGS=[];PLAN_META=null;USER_LOC="Riyadh";hubOpen=null;planDirty=false;
   var s=document.getElementById('aSearch');if(s)s.value='';
   closeAct();syncCalendar();renderLoc();renderInterests();resetDeck();renderTimeline();go('cover');toast('Cleared. This device starts fresh.');
