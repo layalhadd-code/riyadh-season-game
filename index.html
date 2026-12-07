@@ -481,7 +481,7 @@ span.chip{cursor:default}
           <div class="ccol" id="cc0"></div><div class="ccol down" id="cc1"></div><div class="ccol slow" id="cc2"></div>
         </div>
         <div class="ctext">
-          <div class="ceyebrow" id="cvEyebrow">Riyadh Season and more · Nov to Feb</div>
+          <div class="ceyebrow" id="cvEyebrow">Riyadh Season and more</div>
           <h1 class="chead" id="cvHead">Your winter, planned in two minutes.</h1>
           <p class="csub" id="cvSub">Tell us what you like and when you’re free. We build a plan from events you can book on webook today, and your friends vote on it from WhatsApp.</p>
           <ol class="csteps" id="cvSteps"></ol>
@@ -811,8 +811,7 @@ span.chip{cursor:default}
       <a onclick="openShare()"><span><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Invite friends</span><span class="n">WhatsApp</span></a>
       <a onclick="seeAsFriend()" id="menuSwitch"><span>View as Sultan</span><span class="n">invited friend</span></a>
       <h4>Try an outing</h4>
-      <a onclick="demoOuting('rs-six-kings')"><span>Sold out → resale</span><span class="n">6 Kings Slam</span></a>
-      <a onclick="demoOuting('rs-toy-shop')"><span>Votes · pay · track</span><span class="n">The Toy Shop</span></a>
+      <a onclick="demoReady()"><span>Votes · pay · track</span><span class="n">an outing</span></a>
       <a onclick="demoFriend()"><span>Meet new friends</span><span class="n">gathering · circle</span></a>
       <a onclick="go('notify')"><span>Notify me — not live yet</span><span class="n">watch-list</span></a>
     </div>
@@ -835,16 +834,10 @@ span.chip{cursor:default}
 <script>
 /* ===== catalogue: only what webook sells today — 37 Riyadh Season listings + other live webook events ===== */
 var CATALOG=[
- {id:"rs-six-kings",t:"6 Kings Slam",cat:"Sports",tags:["majors"],venue:"The Venue",city:"Riyadh",on:["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30"],tm:"",p:200,price:"From SAR 200",emo:"🎾",img:"rs-six-kings.jpg",demand:"sold",url:"https://webook.com/en/page/riyadh-season-2026?view=events/six-kings-slam"},
- {id:"rs-ufc",t:"UFC Fight Night",cat:"Sports",tags:["combat"],venue:"The Venue",city:"Riyadh",on:["2026-12-05", "2026-12-06"],tm:"",p:100,price:"From SAR 100",emo:"🥊",img:"rs-ufc.jpg",demand:"hot",url:"https://webook.com/en/events/ufc-fight-night-rs27-tickets-377363"},
- {id:"rs-zuffa",t:"Zuffa Boxing 14",cat:"Sports",tags:["combat"],venue:"The Venue",city:"Riyadh",on:["2026-12-04"],tm:"",p:20,price:"From SAR 20",emo:"🥊",img:"rs-zuffa.jpg",demand:"ok",url:"https://webook.com/en/events/zuffa-24-boxing-rs27-tickets"},
- {id:"rs-power-slap",t:"Power Slap 28",cat:"Sports",tags:["combat"],venue:"The Venue",city:"Riyadh",on:["2026-12-03"],tm:"",p:50,price:"From SAR 50",emo:"🥊",img:"rs-power-slap.jpg",demand:"ok",url:"https://webook.com/en/events/power-slap-28-rs27-tickets-477332"},
+ {id:"rs-six-kings",t:"6 Kings Slam",cat:"Sports",tags:["majors"],venue:"The Venue",city:"Riyadh",on:["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30"],tm:"",p:200,price:"From SAR 200",emo:"🎾",img:"rs-six-kings.jpg",demand:"hot",url:"https://webook.com/en/page/riyadh-season-2026?view=events/six-kings-slam"},
  {id:"rs-wwe",t:"WWE Experience",cat:"Experiences",tags:["combat"],venue:"Boulevard City",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:37.5,price:"From SAR 37.5",emo:"🤼",img:"rs-wwe.jpg",demand:"ok",url:"https://webook.com/en/experiences/tickets-wwe-experience"},
- {id:"rs-toy-shop",t:"The Toy Shop",cat:"Shows",tags:["theatre", "comedy"],venue:"Global Theater, Boulevard City",city:"Riyadh",on:["2026-11-19"],tm:"",p:80,price:"From SAR 80",emo:"🎭",img:"rs-toy-shop.jpg",demand:"hot",url:"https://webook.com/en/events/the-toy-shop-rs27-tickets"},
- {id:"rs-aroos",t:"Aroos we Arisa",cat:"Shows",tags:["theatre"],venue:"Bakr Al-Sheddi Theatre, BLVD City",city:"Riyadh",on:["2026-11-20"],tm:"9:00 PM",p:150,price:"From SAR 150",emo:"🎭",img:"rs-aroos.jpg",demand:"ok",url:"https://webook.com/en/events/aroos-w-arisa-play-rs27-tickets-494943"},
+ {id:"rs-toy-shop",t:"The Toy Shop",cat:"Shows",tags:["theatre", "comedy"],venue:"Global Theater, Boulevard City",city:"Riyadh",run:["2026-11-19", "2027-02-28"],open:true,tm:"6:00 PM or 9:30 PM",p:80,price:"From SAR 80",emo:"🎭",img:"rs-toy-shop.jpg",demand:"hot",url:"https://webook.com/en/events/the-toy-shop-rs27-tickets"},
  {id:"rs-rachels-world",t:"Rachel’s World",cat:"Shows",tags:["family", "theatre"],venue:"Boulevard City",city:"Riyadh",run:["2026-11-18", "2026-12-22"],tm:"",p:55,price:"From SAR 55",emo:"🧸",img:"rs-rachels-world.jpg",demand:"ok",url:"https://webook.com/en/experiences/rachel-world-rs27"},
- {id:"rs-comedy-abdulaziz",t:"Abdulaziz & Abu Eid · Al Dirah Comedy Nights",cat:"Shows",tags:["comedy"],venue:"Al-Deera Theater, Al-Muaiqiliyah",city:"Riyadh",on:["2026-11-20"],tm:"",p:85,price:"From SAR 85",emo:"😂",img:"rs-comedy-abdulaziz.jpg",demand:"ok",url:"https://webook.com/en/events/abdulaziz-abu-eid-comedy-pod-1"},
- {id:"rs-comedy-abu-sara",t:"Abu Sara & Sary Alkhaled · Al Dirah Comedy Nights",cat:"Shows",tags:["comedy"],venue:"Al-Deera Theater, Al-Muaiqiliyah",city:"Riyadh",on:["2026-11-26"],tm:"",p:85,price:"From SAR 85",emo:"😂",img:"rs-comedy-abu-sara.jpg",demand:"ok",url:"https://webook.com/en/events/abu-sara-sary-alkhaled-comedy-pod1"},
  {id:"rs-al-hisn-maze",t:"Al Hisn Maze",cat:"Experiences",tags:["escape"],venue:"Al Hisn · Takeshi’s Castle",city:"Riyadh",run:["2026-11-20", "2026-12-19"],tm:"",p:150,price:"From SAR 150",emo:"🏯",img:"rs-al-hisn-maze.jpg",demand:"ok",url:"https://webook.com/en/experiences/alhisn-maze-rs27-tickets-564733"},
  {id:"rs-black-tomb",t:"Black Tomb",cat:"Experiences",tags:["escape"],venue:"Boulevard World",city:"Riyadh",run:["2026-11-17", "2027-05-22"],tm:"",p:70,price:"From SAR 70",emo:"🔎",img:"rs-black-tomb.jpg",demand:"ok",url:"https://webook.com/en/experiences/black-tomb-rs27"},
  {id:"rs-abandoned-village",t:"The Abandoned Village",cat:"Experiences",tags:["escape"],venue:"Boulevard World",city:"Riyadh",run:["2026-11-17", "2027-05-22"],tm:"",p:75,price:"From SAR 75",emo:"🔎",img:"rs-abandoned-village.jpg",demand:"ok",url:"https://webook.com/en/experiences/the-abandoned-village-rs27"},
@@ -871,32 +864,48 @@ var CATALOG=[
  {id:"rs-tante",t:"Tante Restaurant",cat:"Restaurants",tags:["dining"],venue:"Boulevard World",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:100,price:"From SAR 100",emo:"🍽️",img:"rs-tante.jpg",demand:"ok",url:"https://webook.com/en/restaurants/tante-restaurant-2026-riyadh0"},
  {id:"rs-al-jalsa",t:"Al Jalsa",cat:"Experiences",tags:["dining"],venue:"The Groves",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🛋️",img:"rs-al-jalsa.jpg",demand:"ok",url:"https://webook.com/en/experiences/al-jalsa-rs27"},
  {id:"rs-charlie-chonka",t:"Charlie Chonka 2",cat:"Restaurants",tags:["cafes"],venue:"The Groves",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:60,price:"From SAR 60",emo:"🍫",img:"rs-charlie-chonka.jpg",demand:"ok",url:"https://webook.com/en/restaurants/charlie-chonka"},
- {id:"rs-chocomelt",t:"ChocoMelt · Al Muaiqiliyah Terrace",cat:"Restaurants",tags:["cafes"],venue:"Al Muaiqiliyah Terrace",city:"Riyadh",run:["2026-11-17", "2027-03-06"],tm:"",p:0,price:"Free entry",emo:"🍫",img:"rs-chocomelt.jpg",demand:"ok",url:"https://webook.com/en/events/chocomelt-al-muaiqiliyah-terrace-rs27"},
- {id:"wb-saber",t:"Saber Al-Rebai at Vocally",cat:"Concerts",tags:["arabic-music"],venue:"Vocally, Riyadh",city:"Riyadh",on:["2026-11-27"],tm:"10:30 PM",p:295,price:"From SAR 295",emo:"🎤",img:"wbk-saber-alrebai.jpg",demand:"hot",url:"https://webook.com/en/SA/RUH/music-events/events/saber-al-rebai-at-vocally-riyadh-tickets"},
- {id:"wb-aseel",t:"Aseel Hameem at Vocally",cat:"Concerts",tags:["arabic-music"],venue:"Vocally, Riyadh",city:"Riyadh",on:["2026-11-27"],tm:"7:00 PM",p:295,price:"From SAR 295",emo:"🎤",img:"wbk-aseel-hameem.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/music-events/events/aseel-hameem-concert-vocally-tickets-837762"},
- {id:"wb-antika",t:"Antika Band · One Stage",cat:"Concerts",tags:["arabic-music", "live-bands"],venue:"One Stage, Riyadh",city:"Riyadh",run:["2026-11-14", "2026-12-18"],tm:"",p:79,price:"From SAR 79",emo:"🎵",img:"wbk-antika-band.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/music-events/events/antika-band-one-stage-tickets26"},
- {id:"wb-cowboy",t:"Cowboy Concert · One Stage",cat:"Concerts",tags:["live-bands"],venue:"One Stage, Riyadh",city:"Riyadh",run:["2026-11-13", "2026-12-18"],tm:"",p:79,price:"From SAR 79",emo:"🎸",img:"wbk-cowboy-concert.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/music-events/events/cowboy-concert-one-stage-tickets26"},
- {id:"wb-improv",t:"Improv Comedy · Thmanyah Exit",cat:"Shows",tags:["comedy"],venue:"Thmanyah Exit, Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🎙️",img:"wbk-improv-comedy.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/improve-comedy-exit8-0226"},
- {id:"wb-very-sary",t:"Very Sary Night · Thmanyah Exit",cat:"Shows",tags:["comedy"],venue:"Thmanyah Exit, Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"😂",img:"wbk-very-sary.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/thmanyah-very-sary-night-tickets"},
- {id:"wb-standup",t:"Stand-Up Comedy · Thmanyah Exit",cat:"Shows",tags:["comedy"],venue:"Thmanyah Exit, Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🎤",img:"wbk-standup-thmanyah.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/thmanyah-comedy-night-riyadh-standup-tickets"},
- {id:"wb-okhtabotiya",t:"Okhtabotiya",cat:"Shows",tags:["theatre"],venue:"Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🐙",img:"wbk-okhtabotiya.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/okhtabotiya-show-tickets26"},
- {id:"wb-okhtabotiya-kids",t:"Okhtabotiya Kids",cat:"Shows",tags:["family", "theatre"],venue:"Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🐙",img:"wbk-okhtabotiya-kids.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/okhtabotiya-kids-tickets26"},
+ {id:"rs-chocomelt",t:"ChocoMelt · Al Muaiqiliyah Terrace",cat:"Restaurants",tags:["cafes"],venue:"Al Muaiqiliyah Terrace",city:"Riyadh",run:["2026-11-17", "2027-03-09"],tm:"",p:0,price:"Free entry",emo:"🍫",img:"rs-chocomelt.jpg",demand:"ok",url:"https://webook.com/en/events/chocomelt-al-muaiqiliyah-terrace-rs27"},
+ {id:"wb-cowboy",t:"Cowboy Concert · One Stage",cat:"Concerts",tags:["live-bands"],venue:"One Stage, Jockey Club",city:"Riyadh",run:["2026-11-13", "2026-12-18"],tm:"7:00 PM",p:79,price:"From SAR 79",emo:"🎸",img:"wbk-cowboy-concert.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/music-events/events/cowboy-concert-one-stage-tickets26"},
+ {id:"wb-improv",t:"Improv Comedy Show",cat:"Shows",tags:["comedy"],venue:"Comedy Pod, Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,days:["Tue"],when:"Every two weeks on Tuesday",tm:"8:00 PM",p:55,price:"From SAR 55",emo:"🎙️",img:"wbk-improv-comedy.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/improve-comedy-exit8-0226"},
+ {id:"wb-very-sary",t:"Very Sary Night",cat:"Shows",tags:["comedy"],venue:"Comedy Pod, Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,days:["Sat"],when:"Every Saturday",tm:"",p:85,price:"From SAR 85",emo:"😂",img:"wbk-very-sary.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/thmanyah-very-sary-night-tickets"},
+ {id:"wb-standup",t:"Stand-Up Comedy Shows",cat:"Shows",tags:["comedy"],venue:"Comedy Pod, Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,days:["Thu", "Fri"],when:"Every Thursday & Friday",tm:"8:00 PM",p:75,price:"From SAR 75",emo:"🎤",img:"wbk-standup-thmanyah.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/thmanyah-comedy-night-riyadh-standup-tickets"},
+ {id:"wb-okhtabotiya",t:"Okhtabotiya",cat:"Shows",tags:["theatre"],venue:"Sard Cultural Center",city:"Riyadh",run:["2026-07-04", "2026-12-26"],tm:"",p:65,price:"From SAR 65",emo:"🐙",img:"wbk-okhtabotiya.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/okhtabotiya-show-tickets26"},
+ {id:"wb-okhtabotiya-kids",t:"Okhtabotiya Kids",cat:"Shows",tags:["family", "theatre"],venue:"Sard Cultural Center",city:"Riyadh",run:["2026-09-25", "2026-12-25"],tm:"",p:65,price:"From SAR 65",emo:"🐙",img:"wbk-okhtabotiya-kids.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/theater-and-performing-arts/events/okhtabotiya-kids-tickets26"},
  {id:"wb-saudi-cup",t:"Saudi Cup 2027",cat:"Sports",tags:["majors"],venue:"King Abdulaziz Racecourse",city:"Riyadh",on:["2027-02-05", "2027-02-06"],tm:"",p:null,price:"On webook.com",emo:"🏇",img:"wbk-saudi-cup.jpg",demand:"ok",url:"https://webook.com/en/page/saudi-cup-2027"},
- {id:"wb-rsl-hazem",t:"RSL · Al Ettifaq vs Al Hazem",cat:"Sports",tags:["football"],venue:"Dammam",city:"Eastern Province",on:["2026-12-12"],tm:"",p:5,price:"From SAR 5",emo:"⚽",img:"wb-rsl-hazem.jpg",demand:"ok",url:"https://webook.com/en/SA/dam/sports-event/events/rsl-r15-al-ettifaq-vs-al-hazem-94127"},
- {id:"wb-rsl-fayha",t:"RSL · Al Ettifaq vs Al Fayha",cat:"Sports",tags:["football"],venue:"Dammam",city:"Eastern Province",on:["2026-12-31"],tm:"",p:5,price:"From SAR 5",emo:"⚽",img:"wb-rsl-fayha.jpg",demand:"ok",url:"https://webook.com/en/SA/dam/sports-event/events/rsl-r17-al-ettifaq-vs-al-fayha-92230"},
- {id:"wb-rsl-fateh",t:"RSL · Al Ettifaq vs Al Fateh",cat:"Sports",tags:["football"],venue:"Dammam",city:"Eastern Province",on:["2027-01-14"],tm:"",p:5,price:"From SAR 5",emo:"⚽",img:"wbk-rsl-ettifaq.jpg",demand:"ok",url:"https://webook.com/en/SA/dam/sports-event/events/rsl-r19-al-ettifaq-vs-al-fateh-99657"},
- {id:"wb-aramco-tour",t:"The Aramco Stadium Tour",cat:"Experiences",tags:["football"],venue:"Aramco Stadium, Al Khobar",city:"Eastern Province",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🏟️",img:"wbk-aramco-tour.jpg",demand:"ok",url:"https://webook.com/en/SA/khb/sports-event/events/aramco-stadium-tour"},
- {id:"wb-six-flags",t:"Six Flags Qiddiya City",cat:"Experiences",tags:["parks"],venue:"Qiddiya City",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🎢",img:"wbk-six-flags.jpg",demand:"hot",url:"https://webook.com/en/SA/RUH/experience/events/six-flags-new-2026"},
+ {id:"wb-rsl-hazem",t:"RSL · Al Ettifaq vs Al Hazem",cat:"Sports",tags:["football"],venue:"Prince Mohammed Bin Fahd Stadium, Dammam",city:"Eastern Province",on:["2026-12-12"],tm:"5:25 PM",p:5,price:"From SAR 5",emo:"⚽",img:"wb-rsl-hazem.jpg",demand:"ok",url:"https://webook.com/en/SA/dam/sports-event/events/rsl-r15-al-ettifaq-vs-al-hazem-94127"},
+ {id:"wb-rsl-fayha",t:"RSL · Al Ettifaq vs Al Fayha",cat:"Sports",tags:["football"],venue:"Prince Mohammed Bin Fahd Stadium, Dammam",city:"Eastern Province",on:["2026-12-31"],tm:"4:10 PM",p:5,price:"From SAR 5",emo:"⚽",img:"wb-rsl-fayha.jpg",demand:"ok",url:"https://webook.com/en/SA/dam/sports-event/events/rsl-r17-al-ettifaq-vs-al-fayha-92230"},
+ {id:"wb-rsl-fateh",t:"RSL · Al Ettifaq vs Al Fateh",cat:"Sports",tags:["football"],venue:"Al Ettifaq Stadium, Dammam",city:"Eastern Province",on:["2027-01-14"],tm:"8:30 PM",p:5,price:"From SAR 5",emo:"⚽",img:"wbk-rsl-ettifaq.jpg",demand:"ok",url:"https://webook.com/en/SA/dam/sports-event/events/rsl-r19-al-ettifaq-vs-al-fateh-99657"},
+ {id:"wb-aramco-tour",t:"The Aramco Stadium Tour",cat:"Experiences",tags:["football"],venue:"Aramco Stadium, Al Khobar",city:"Eastern Province",run:["2026-11-14", "2026-12-09"],tm:"4:00 PM",p:null,price:"On webook.com",emo:"🏟️",img:"wbk-aramco-tour.jpg",demand:"ok",url:"https://webook.com/en/SA/khb/sports-event/events/aramco-stadium-tour"},
+ {id:"wb-six-flags",t:"Six Flags Qiddiya City",cat:"Experiences",tags:["parks"],venue:"Qiddiya City",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"3:00 PM – 1:00 AM",p:250,price:"From SAR 250",emo:"🎢",img:"wbk-six-flags.jpg",demand:"hot",url:"https://webook.com/en/SA/RUH/experience/events/six-flags-new-2026"},
  {id:"wb-aquarabia",t:"Aquarabia · Qiddiya City",cat:"Experiences",tags:["parks", "water"],venue:"Qiddiya City",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🌊",img:"wbk-aquarabia.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/activities-adventures/events/aquarabia-qiddiya-tickets"},
- {id:"wb-amazonia",t:"Amazonia Alammariah",cat:"Experiences",tags:["parks"],venue:"Al Ammariah",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🦜",img:"wbk-amazonia.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/experience/events/amazonia-alammariah-tickets-193856"},
- {id:"wb-big-bounce",t:"The Big Bounce Arabia",cat:"Experiences",tags:["family", "parks"],venue:"Jeddah",city:"Jeddah",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🤸",img:"wbk-big-bounce.jpg",demand:"ok",url:"https://webook.com/en/SA/JED/activities-adventures/events/the-big-bounce-arabia-benchmark"},
+ {id:"wb-amazonia",t:"Amazonia Alammariah",cat:"Experiences",tags:["parks"],venue:"Al Ammariah",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"From 4:00 PM",p:15,price:"From SAR 15",emo:"🦜",img:"wbk-amazonia.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/experience/events/amazonia-alammariah-tickets-193856"},
  {id:"wb-kaif-farm",t:"KAIF Farm",cat:"Experiences",tags:["animals"],venue:"Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:19,price:"From SAR 19",emo:"🌿",img:"wbk-kaif-farm.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/activities-adventures/events/kaif-farm-ehyaa-1"},
- {id:"wb-juthoor",t:"Juthoor Market",cat:"Experiences",tags:["culture"],venue:"Riyadh",city:"Riyadh",run:["2026-11-19", "2026-11-28"],tm:"",p:20,price:"From SAR 20",emo:"🧺",img:"wbk-juthoor-market.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/activities-adventures/events/juthoor-market-event-26"},
  {id:"wb-creation-museum",t:"Creation Story Museum",cat:"Experiences",tags:["culture"],venue:"Medina",city:"Medina",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:30,price:"From SAR 30",emo:"🏛️",img:"wbk-creation-museum.jpg",demand:"ok",url:"https://webook.com/en/SA/mad/experience/events/creation-story-museum-md26"},
- {id:"wb-photographing",t:"Photographing Distance",cat:"Experiences",tags:["culture"],venue:"Jeddah",city:"Jeddah",run:["2026-11-17", "2026-12-31"],tm:"",p:null,price:"On webook.com",emo:"📷",img:"wbk-photographing-distance.jpg",demand:"ok",url:"https://webook.com/en/SA/JED/activities-adventures/events/photographing-86distance-moc89"},
+ {id:"wb-photographing",t:"Photographing Distance",cat:"Experiences",tags:["culture"],venue:"Red Sea Museum, Al Balad",city:"Jeddah",run:["2026-11-17", "2026-12-31"],days:["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],tm:"10 AM – 10 PM",p:null,price:"On webook.com",emo:"📷",img:"wbk-photographing-distance.jpg",demand:"ok",url:"https://webook.com/en/SA/JED/activities-adventures/events/photographing-86distance-moc89"},
  {id:"wb-kimpton-pool",t:"Day by the Pool · Kimpton KAFD",cat:"Experiences",tags:["water"],venue:"Kimpton KAFD",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:299,price:"From SAR 299",emo:"🏊",img:"wbk-kimpton-pool.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/experience/events/day-by-the-pool-at-kimpton-kafd-826"},
  {id:"wb-rixos",t:"Day Pass · Rixos Obhur",cat:"Experiences",tags:["water"],venue:"Obhur, Jeddah",city:"Jeddah",run:["2026-11-17", "2027-02-28"],open:true,tm:"9 AM – 6 PM",p:150,price:"From SAR 150",emo:"🏖️",img:"wbk-rixos-obhur.jpg",demand:"ok",url:"https://webook.com/en/SA/JED/activities-adventures/events/day-pass-at-rixos-obhur-jeddah-26"},
- {id:"wb-la-playa",t:"La Playa Resort",cat:"Experiences",tags:["water"],venue:"Jeddah",city:"Jeddah",run:["2026-11-17", "2026-12-31"],tm:"8 AM – 3 PM",p:50,price:"From SAR 50",emo:"🏖️",img:"wbk-la-playa.jpg",demand:"ok",url:"https://webook.com/en/SA/JED/activities-adventures/events/twina-eid-event-26"}
+ {id:"wb-la-playa",t:"La Playa Resort",cat:"Experiences",tags:["water"],venue:"Jeddah",city:"Jeddah",run:["2026-11-17", "2026-12-31"],tm:"8 AM – 3 PM",p:50,price:"From SAR 50",emo:"🏖️",img:"wbk-la-playa.jpg",demand:"ok",url:"https://webook.com/en/SA/JED/activities-adventures/events/twina-eid-event-26"},
+ {id:"rs-elissa-wael",t:"Elissa & Wael Jassar Concert",cat:"Concerts",tags:["arabic-music"],venue:"Abu Bakr Salem Stage",city:"Riyadh",on:["2026-12-17", "2026-12-18"],tm:"7:00 PM",p:375,price:"From SAR 375",emo:"🎤",img:"rs-elissa-wael.jpg",demand:"hot",url:"https://webook.com/en/events/elissa-wael-jassar-concert-rs27-tickets-142552"},
+ {id:"rs-tamer-ashour",t:"Tamer Ashour Concert",cat:"Concerts",tags:["arabic-music"],venue:"Abu Bakr Salem Stage",city:"Riyadh",on:["2026-12-10"],tm:"",p:395,price:"From SAR 395",emo:"🎤",img:"rs-tamer-ashour.jpg",demand:"hot",url:"https://webook.com/en/events/tamer-ashour-concert-rs27-tickets-636363"},
+ {id:"rs-prince-world",t:"Prince of the World",cat:"Shows",tags:["theatre"],venue:"Mohammed Alali Theater",city:"Riyadh",on:["2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12"],tm:"",p:100,price:"From SAR 100",emo:"🎭",img:"rs-prince-world.jpg",demand:"ok",url:"https://webook.com/en/events/prince-of-the-world-play-rs27-tickets9090"},
+ {id:"rs-eldest",t:"The Eldest Comes First",cat:"Shows",tags:["theatre"],venue:"Bakr Al-Sheddi Theatre, Boulevard City",city:"Riyadh",run:["2026-11-17", "2026-12-10"],tm:"",p:90,price:"From SAR 90",emo:"🎭",img:"rs-eldest.jpg",demand:"ok",url:"https://webook.com/en/events/the-eldest-comes-first-play-rs27-tickets"},
+ {id:"rs-superfly",t:"SuperFly",cat:"Experiences",tags:["parks"],venue:"Boulevard World",city:"Riyadh",run:["2026-11-17", "2027-05-22"],tm:"From 4:00 PM",p:69,price:"From SAR 69",emo:"🪂",img:"rs-superfly.jpg",demand:"ok",url:"https://webook.com/en/experiences/super-fly-rs27-tickets"},
+ {id:"rs-last-signal",t:"The Last Signal",cat:"Experiences",tags:["escape"],venue:"Wonder Garden",city:"Riyadh",run:["2026-11-17", "2027-01-05"],tm:"",p:50,price:"From SAR 50",emo:"👻",img:"rs-last-signal.jpg",demand:"ok",url:"https://webook.com/en/experiences/the-last-signal-rs27"},
+ {id:"rs-lot-like-life",t:"A Lot Like Life",cat:"Experiences",tags:["escape"],venue:"Wonder Garden",city:"Riyadh",run:["2026-11-17", "2027-01-05"],tm:"",p:45,price:"From SAR 45",emo:"🧟",img:"rs-lot-like-life.jpg",demand:"ok",url:"https://webook.com/en/experiences/a-lot-like-life-rs27"},
+ {id:"rs-slime",t:"Slime & Squshi",cat:"Experiences",tags:["family"],venue:"Wonder Garden",city:"Riyadh",run:["2026-11-17", "2027-01-05"],tm:"",p:35,price:"From SAR 35",emo:"🧪",img:"rs-slime.jpg",demand:"ok",url:"https://webook.com/en/experiences/slime-and-squshi-rs27-tickets"},
+ {id:"rs-peekaboo",t:"Peekaboo",cat:"Experiences",tags:["family"],venue:"Wonder Garden",city:"Riyadh",run:["2026-11-17", "2027-01-05"],tm:"",p:35,price:"From SAR 35",emo:"🧸",img:"rs-peekaboo.jpg",demand:"ok",url:"https://webook.com/en/experiences/peekaboo-rs27-tickets"},
+ {id:"rs-bling-bling",t:"Bling Bling",cat:"Experiences",tags:["family"],venue:"Wonder Garden",city:"Riyadh",run:["2026-11-17", "2027-01-05"],tm:"",p:null,price:"On webook.com",emo:"💎",img:"rs-bling-bling.jpg",demand:"ok",url:"https://webook.com/en/experiences/bling-bling-rs27"},
+ {id:"rs-little-star",t:"Little Star",cat:"Experiences",tags:["family"],venue:"Wonder Garden",city:"Riyadh",run:["2026-11-17", "2027-01-05"],tm:"",p:null,price:"On webook.com",emo:"⭐",img:"rs-little-star.jpg",demand:"ok",url:"https://webook.com/en/experiences/little-star-rs27"},
+ {id:"rs-charms",t:"Charms",cat:"Experiences",tags:["family"],venue:"Wonder Garden",city:"Riyadh",run:["2026-11-17", "2027-01-05"],tm:"",p:null,price:"On webook.com",emo:"📿",img:"rs-charms.jpg",demand:"ok",url:"https://webook.com/en/experiences/charms-rs27"},
+ {id:"rs-marble-terrace",t:"Marble Alqaisariyh Terrace",cat:"Restaurants",tags:["dining"],venue:"Alqaisariyh Terrace",city:"Riyadh",run:["2026-11-17", "2027-03-08"],tm:"",p:50,price:"From SAR 50",emo:"🍽️",img:"rs-marble-terrace.jpg",demand:"ok",url:"https://webook.com/en/events/marble-alqaisariyh-terrace-rs27"},
+ {id:"rs-zama-zulu",t:"Zama Zulu",cat:"Restaurants",tags:["dining"],venue:"The Groves",city:"Riyadh",run:["2026-11-17", "2027-02-14"],tm:"",p:130,price:"From SAR 130",emo:"🍽️",img:"rs-zama-zulu.jpg",demand:"ok",url:"https://webook.com/en/restaurants/zama-zulu-rs27"},
+ {id:"rs-stella",t:"Stella Sky Lounge",cat:"Restaurants",tags:["dining"],venue:"VIA Riyadh",city:"Riyadh",run:["2026-12-07", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🍽️",img:"rs-stella.jpg",demand:"ok",url:"https://webook.com/en/restaurants/stella-sky-lounge-rs-26"},
+ {id:"rs-chino",t:"Chino at Sudds Salon",cat:"Restaurants",tags:["dining"],venue:"VIA Riyadh",city:"Riyadh",run:["2026-12-07", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🍽️",img:"rs-chino.jpg",demand:"ok",url:"https://webook.com/en/restaurants/chino-sudds-rs27"},
+ {id:"rs-marble-sudds",t:"Marble at Sudds Salon",cat:"Restaurants",tags:["dining"],venue:"VIA Riyadh",city:"Riyadh",run:["2026-12-07", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🍽️",img:"rs-marble-sudds.jpg",demand:"ok",url:"https://webook.com/en/restaurants/marble-sudds-rs27"},
+ {id:"rs-qahwa",t:"Qahwa Community",cat:"Restaurants",tags:["cafes"],venue:"VIA Riyadh",city:"Riyadh",run:["2026-12-07", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"☕",img:"rs-qahwa.jpg",demand:"ok",url:"https://webook.com/en/restaurants/qahwa-community-rs-26"},
+ {id:"rs-loris",t:"Loris",cat:"Restaurants",tags:["dining"],venue:"VIA Riyadh",city:"Riyadh",run:["2026-12-07", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🍽️",img:"rs-loris.jpg",demand:"ok",url:"https://webook.com/en/restaurants/loris-at-sudds-salon"},
+ {id:"rs-go-greek",t:"Go Greek",cat:"Restaurants",tags:["dining"],venue:"VIA Riyadh",city:"Riyadh",run:["2026-12-07", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🍽️",img:"rs-go-greek.jpg",demand:"ok",url:"https://webook.com/en/restaurants/go-greek-rs-26"},
+ {id:"rs-jackie",t:"Jackie",cat:"Restaurants",tags:["dining"],venue:"VIA Riyadh",city:"Riyadh",run:["2026-12-07", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🍽️",img:"rs-jackie.jpg",demand:"ok",url:"https://webook.com/en/restaurants/jackie-restaurant"},
 ];
 var IMG={};CATALOG.forEach(function(e){IMG[e.id]=e.img;e.g='linear-gradient(135deg,#1b1b22,#0c0c10)';});
 function ev(id){for(var i=0;i<CATALOG.length;i++)if(CATALOG[i].id===id)return CATALOG[i];return null;}
@@ -933,7 +942,8 @@ var SELECTED=[];
 function matchInterest(intr,e){return !!intr&&e.tags.indexOf(intr.k)>=0;}
 
 /* ===== dates ===== */
-var TODAY=new Date(2026,10,17),SEASON_END=new Date(2027,1,28);   /* the demo's "today" and the end of the winter season */
+var NOW_=new Date(),TODAY=new Date(NOW_.getFullYear(),NOW_.getMonth(),NOW_.getDate()),SEASON_END=new Date(2027,1,28);   /* today, and the end of the winter season */
+function seasonSpan(){var m=MO[TODAY.getMonth()];return (TODAY>SEASON_END||m==="Feb")?"this winter":m+" to Feb";}
 var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],WDL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x;}
 function fromIso(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2]);}
@@ -945,10 +955,12 @@ function eventDates(e){
   var a=fromIso(e.run[0]),end=Math.min(fromIso(e.run[1]).getTime(),SEASON_END.getTime());
   var tomorrow=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+1),d=a>tomorrow?a:tomorrow;
   for(;d.getTime()<=end;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1))out.push(d);
+  if(e.days)out=out.filter(function(x){return e.days.indexOf(WD[x.getDay()])>=0;});   /* runs only on some weekdays */
   return out;
 }
 function whenText(e){
   var t=e.tm?' · '+e.tm:'';
+  if(e.when)return e.when+t;
   if(e.on){
     if(e.on.length===1)return fmtDate(fromIso(e.on[0]))+t;
     var a=fromIso(e.on[0]),b=fromIso(e.on[e.on.length-1]);
@@ -976,7 +988,7 @@ var HISTORY=[
  {t:"UFC Fight Night (last season)",like:"rs-ufc",tags:["combat"]},
  {t:"6 Kings Slam 2025",like:"rs-six-kings",tags:["majors"]},
  {t:"Dinner at ZodiaC Garden",like:"rs-zodiac",tags:["dining"]},
- {t:"Power Slap 28 · 3 Dec",id:"rs-power-slap",tags:["combat"],upcoming:true}
+ {t:"Power Slap 28",like:"rs-power-slap",tags:["combat"]}
 ];
 var SWIPES={};   /* eventId -> 'yes' | 'maybe' | 'no' */
 function tasteProfile(){
@@ -1075,7 +1087,10 @@ function buildPlan(){
 function rebuildPlan(){PLAN_OVR={date:{},cancelled:{}};buildPlan();renderTimeline();toast('Plan rebuilt from your latest swipes, free days and bookings');}
 function planAdd(id){if(!ev(id))return null;delete PLAN_OVR.cancelled[id];SWIPES[id]='yes';buildPlan();return outing(id);}
 function demoOuting(id){var o=outing(id)||planAdd(id);if(o)openOuting(o);}
-function demoFriend(){var o=planOutings().filter(function(x){return x.state==='ready';})[0]||planAdd('rs-toy-shop');if(o){openOuting(o);openGoMatch();}}
+/* something bookable that suits this member and is not in the plan yet */
+function firstAddable(){var w=tasteProfile();var e=CATALOG.filter(function(x){return available(x)&&x.p&&nearMe(x)&&!outing(x.id);}).sort(function(a,b){return tasteScore(b,w)-tasteScore(a,w);})[0];return e?planAdd(e.id):null;}
+function demoReady(){var o=planOutings().filter(function(x){return x.state==='ready';})[0]||firstAddable();if(o)openOuting(o);}
+function demoFriend(){var o=planOutings().filter(function(x){return x.state==='ready';})[0]||firstAddable();if(o){openOuting(o);openGoMatch();}}
 
 /* ===== identity ===== */
 var USER_NAME="Omar";
@@ -1134,7 +1149,7 @@ function scoreCandidate(c){
   var vibe=Math.min(100,(c.vibe===USER.vibe?60:15)+Math.min(40,overlapCount(USER.outings,c.outings)*18));
   var bud=c.budget===USER.budget?100:(Math.abs(["low","mid","premium"].indexOf(c.budget)-["low","mid","premium"].indexOf(USER.budget))===1?55:20);
   var overall=Math.round(.35*book+.30*inter+.20*vibe+.15*bud);
-  var sharedEv=c.booked.filter(function(x){return USER.booked.concat(USER.picks).indexOf(x)>=0;}).map(function(x){var e=CATALOG.filter(function(ev){return ev.id===x;})[0];return e?e.t:x;});
+  var sharedEv=c.booked.filter(function(x){return USER.booked.concat(USER.picks).indexOf(x)>=0;}).map(function(x){var e=CATALOG.filter(function(ev){return ev.id===x;})[0];if(e)return e.t;var hx=HISTORY.filter(function(q){return (q.id||q.like)===x;})[0];return hx?hx.t:'';}).filter(Boolean);
   var sharedLayers=c.layers.filter(function(x){return USER.layers.indexOf(x)>=0;});
   return {c:c,overall:overall,book:book,inter:inter,vibe:vibe,bud:bud,sharedEv:sharedEv,sharedLayers:sharedLayers};
 }
@@ -1256,7 +1271,8 @@ function myPlanHtml(){
   if(!items.length)return '<div class="handoff"><span class="wbk">You haven’t built your winter yet</span>Pick what you’re into, swipe a few events and say when you’re free. It takes about two minutes.<button class="btn primary" style="margin-top:12px" onclick="go(\'interests\')">Build my winter plan</button></div>';
   var h=respCardHtml();
   if(PLAN_META&&!PLAN_META.liked&&!SELECTED.length)h+='<div class="vnote" style="margin:12px 0 0">A first draft from your webook bookings. <a onclick="go(\'interests\')">Make it yours</a></div>';
-  MONTHS.forEach(function(mo){
+  var mons=[];items.forEach(function(o){if(mons.indexOf(o.mon)<0)mons.push(o.mon);});
+  mons.forEach(function(mo){
     var its=items.filter(function(o){return o.mon===mo;});if(!its.length)return;
     h+='<div class="monthhead"><span class="mn">'+mo+'</span><span class="ln"></span><span class="ct">'+its.length+' plan'+(its.length>1?'s':'')+'</span></div>';
     its.forEach(function(o){
@@ -1320,7 +1336,7 @@ function renderAiCard(){
 /* ===== invite friends: one link, any number of WhatsApp groups ===== */
 function waMessageHtml(){
   var top=planOutings().filter(function(o){return o.state!=='booked';}).slice(0,3).map(function(o){return '• '+o.t+' — '+o.d;}).join('<br>');
-  return 'I planned our winter on webook 🎉 '+planOutings().length+' outings, Nov–Feb:<br>'+top+'<br>…and more. Vote on the ones you’re in for 👇';
+  return 'I planned our winter on webook 🎉 '+planOutings().length+' outings, '+seasonSpan()+':<br>'+top+'<br>…and more. Vote on the ones you’re in for 👇';
 }
 function openShare(id){shareCtx=id?outing(id):null;go('share');}
 function renderShare(){
@@ -1455,21 +1471,25 @@ function setVote(owner,id,k){
 }
 
 /* ===== cover ===== */
-var COVER_IDS=[["rs-ufc","wb-saber","rs-zodiac","rs-battle-kart","rs-comedy-abdulaziz"],
-               ["rs-toy-shop","rs-six-kings","wb-six-flags","rs-swim-dolphins","wb-antika"],
-               ["rs-wwe","rs-al-hisn-maze","wb-saudi-cup","rs-opa-kefi","rs-pubg"]],coverT=null;
+var coverT=null;
+/* the cover wall: posters of what is bookable right now, mixed across interests */
+function coverIds(){
+  var pool=CATALOG.filter(function(e){return available(e)&&e.img&&e.p;}).sort(function(a,b){return (b.demand==='hot'?1:0)-(a.demand==='hot'?1:0);});
+  var cols=[[],[],[]];roundRobin(pool,INTERESTS.map(function(x){return x.k;})).slice(0,15).forEach(function(e,k){cols[k%3].push(e.id);});
+  return cols;
+}
 /* someone who has no plan yet and was sent one arrives on an invite, not on a blank start */
 function coverInvite(){if(planOutings().length)return null;var l=invites().filter(function(x){return x.live;})[0];return l?l.owner:null;}
 function renderCover(){
   var host=coverInvite();
-  COVER_IDS.forEach(function(ids,i){
+  coverIds().forEach(function(ids,i){
     var c=document.getElementById('cc'+i);if(!c||c.firstChild)return;
     var h=ids.map(function(id){return IMG[id]?'<img src="'+IMG[id]+'" alt="" decoding="async" draggable="false">':'';}).join('');
     c.innerHTML=h+h;   /* two copies so the loop is seamless */
   });
   var steps=host?[["See "+host+"’s plan","Every outing, with its date and price."],["Answer in, maybe or can’t",host+" sees your answers straight away."],["Build your own winter","Pick what you like, swipe, say when you’re free."],["Invite your own friends","Same link, same votes, your plan."]]
     :[["Pick what you’re into","Concerts, fight nights, dining, escape rooms."],["Swipe real events","Only what’s bookable on webook right now."],["Say when you’re free","Your plan lands on those days and times."],["Invite friends on WhatsApp","They vote, then you book together."]];
-  document.getElementById('cvEyebrow').textContent=host?'You’re invited':'Riyadh Season and more · Nov to Feb';
+  document.getElementById('cvEyebrow').textContent=host?'You’re invited':'Riyadh Season and more · '+seasonSpan();
   document.getElementById('cvHead').textContent=host?host+' shared their winter with you.':'Your winter, planned in two minutes.';
   document.getElementById('cvSub').textContent=host?'See what '+host+' is planning and answer for the nights you’re in for. Then build your own winter in two minutes.'
     :'Tell us what you like and when you’re free. We build a plan from events you can book on webook today, and your friends vote on it from WhatsApp.';
