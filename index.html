@@ -120,11 +120,15 @@ span.chip{cursor:default}
 .card{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;
   transition:transform .35s,opacity .35s;user-select:none;-webkit-user-select:none}
 .card .artwrap,.card .art{position:relative;flex:1 1 0;min-height:0;overflow:hidden;display:grid;place-items:center;font-size:72px}
-.card .artimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.card .artimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.card .artbg{position:absolute;inset:-14%;width:128%;height:128%;object-fit:cover;filter:blur(22px) brightness(.5);display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .card .scrim{display:none}
-.card .cat{position:absolute;top:12px;left:12px;background:rgba(9,9,11,.72);color:#fff;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:600;backdrop-filter:blur(6px)}
-.card .flag{position:absolute;top:12px;right:12px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--pink);color:#fff}
-.card .meta{flex:0 0 auto;padding:12px 16px 14px}
+.card .tags{display:flex;align-items:center;gap:6px;margin:0 0 7px;min-width:0}
+.card .cat{flex:0 1 auto;min-width:0;background:var(--raised);color:var(--text);padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .flag{flex:0 0 auto;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--pink);color:#fff;white-space:nowrap}
+.card .tags .price{margin-left:auto;flex:0 0 auto;white-space:nowrap}
+.card .meta{flex:0 0 auto;padding:11px 16px 13px}
+@media (max-height:760px){.screen[data-s="swipe"] .h1{display:none}.screen[data-s="swipe"] .lead{margin-bottom:8px!important}}
 .card .meta h2{margin:0 0 3px;font-size:18px;font-weight:600;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .when{color:var(--text);font-size:13px}
 .card .venue{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -412,6 +416,13 @@ span.chip{cursor:default}
 .vnote a{color:var(--pink2);cursor:pointer}
 .demoswitch{margin:20px 0 2px;font-size:12.5px;color:var(--mut2);text-align:center;line-height:1.5}
 .bk .rm{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bk.done h3{color:var(--green)}
+.tixrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px;border-bottom:1px solid var(--line)}
+.tixrow b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.tixrow small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.stepper{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.stepper button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
+.stepper span{min-width:34px;text-align:center;color:var(--ink);font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
 .bktotal{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 2px;font-size:14px;color:var(--mut)}
 .bktotal b{font-size:17px;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
@@ -673,7 +684,6 @@ var CATALOG=[
  {id:"rs-cocomelon",t:"CoComelon Playdate",cat:"Experiences",tags:["family"],venue:"Boulevard World",city:"Riyadh",run:["2026-11-17", "2027-05-22"],tm:"",p:75,price:"From SAR 75",emo:"🧸",img:"rs-cocomelon.jpg",demand:"ok",url:"https://webook.com/en/experiences/cocomelon-playdate-rs27"},
  {id:"rs-blvd-forest",t:"BLVD Forest",cat:"Experiences",tags:["family"],venue:"Boulevard World",city:"Riyadh",run:["2026-11-17", "2027-05-22"],tm:"",p:65,price:"From SAR 65",emo:"🌳",img:"rs-blvd-forest.jpg",demand:"ok",url:"https://webook.com/en/experiences/blvd-forest-rs27"},
  {id:"rs-dolphinarium",t:"BLVD Dolphinarium",cat:"Experiences",tags:["animals", "family"],venue:"Boulevard World",city:"Riyadh",run:["2026-11-17", "2027-05-22"],tm:"",p:65,price:"From SAR 65",emo:"🐬",img:"rs-dolphinarium.jpg",demand:"ok",url:"https://webook.com/en/experiences/blvd-dolphinarium-rs27"},
- {id:"rs-swim-dolphins",t:"Swimming with Dolphins",cat:"Experiences",tags:["animals", "water"],venue:"Boulevard World",city:"Riyadh",run:["2026-11-17", "2027-05-22"],tm:"",p:250,price:"From SAR 250",emo:"🐬",img:"rs-swim-dolphins.jpg",demand:"hot",url:"https://webook.com/en/experiences/swimming-with-dolphins-rs27"},
  {id:"rs-luca-park",t:"Luca Park",cat:"Experiences",tags:["family"],venue:"The Groves",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:57.5,price:"From SAR 57.5",emo:"🧸",img:"rs-luca-park.jpg",demand:"ok",url:"https://webook.com/en/experiences/luca-park-rs-27"},
  {id:"rs-aldirah-park",t:"AlDirah Park",cat:"Experiences",tags:["culture", "family"],venue:"AlDirah Park",city:"Riyadh",run:["2026-11-17", "2027-02-06"],tm:"",p:null,price:"On webook.com",emo:"🏛️",img:"rs-aldirah-park.jpg",demand:"ok",url:"https://webook.com/en/events/aldirah-park-rs27"},
  {id:"rs-groves-village",t:"The Groves Village",cat:"Experiences",tags:["culture"],venue:"The Groves",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🏡",img:"rs-groves-village.jpg",demand:"ok",url:"https://webook.com/en/experiences/the-groves-village"},
@@ -696,14 +706,10 @@ var CATALOG=[
  {id:"wb-rsl-fateh",t:"RSL · Al Ettifaq vs Al Fateh",cat:"Sports",tags:["football"],venue:"Al Ettifaq Stadium, Dammam",city:"Eastern Province",on:["2027-01-14"],tm:"8:30 PM",p:5,price:"From SAR 5",emo:"⚽",img:"wbk-rsl-ettifaq.jpg",demand:"ok",url:"https://webook.com/en/SA/dam/sports-event/events/rsl-r19-al-ettifaq-vs-al-fateh-99657"},
  {id:"wb-aramco-tour",t:"The Aramco Stadium Tour",cat:"Experiences",tags:["football"],venue:"Aramco Stadium, Al Khobar",city:"Eastern Province",run:["2026-11-14", "2026-12-09"],tm:"4:00 PM",p:null,price:"On webook.com",emo:"🏟️",img:"wbk-aramco-tour.jpg",demand:"ok",url:"https://webook.com/en/SA/khb/sports-event/events/aramco-stadium-tour"},
  {id:"wb-six-flags",t:"Six Flags Qiddiya City",cat:"Experiences",tags:["parks"],venue:"Qiddiya City",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"3:00 PM – 1:00 AM",p:250,price:"From SAR 250",emo:"🎢",img:"wbk-six-flags.jpg",demand:"hot",url:"https://webook.com/en/SA/RUH/experience/events/six-flags-new-2026"},
- {id:"wb-aquarabia",t:"Aquarabia · Qiddiya City",cat:"Experiences",tags:["parks", "water"],venue:"Qiddiya City",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:null,price:"On webook.com",emo:"🌊",img:"wbk-aquarabia.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/activities-adventures/events/aquarabia-qiddiya-tickets"},
  {id:"wb-amazonia",t:"Amazonia Alammariah",cat:"Experiences",tags:["parks"],venue:"Al Ammariah",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"From 4:00 PM",p:15,price:"From SAR 15",emo:"🦜",img:"wbk-amazonia.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/experience/events/amazonia-alammariah-tickets-193856"},
  {id:"wb-kaif-farm",t:"KAIF Farm",cat:"Experiences",tags:["animals"],venue:"Riyadh",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:19,price:"From SAR 19",emo:"🌿",img:"wbk-kaif-farm.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/activities-adventures/events/kaif-farm-ehyaa-1"},
  {id:"wb-creation-museum",t:"Creation Story Museum",cat:"Experiences",tags:["culture"],venue:"Medina",city:"Medina",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:30,price:"From SAR 30",emo:"🏛️",img:"wbk-creation-museum.jpg",demand:"ok",url:"https://webook.com/en/SA/mad/experience/events/creation-story-museum-md26"},
  {id:"wb-photographing",t:"Photographing Distance",cat:"Experiences",tags:["culture"],venue:"Red Sea Museum, Al Balad",city:"Jeddah",run:["2026-11-17", "2026-12-31"],days:["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],tm:"10 AM – 10 PM",p:null,price:"On webook.com",emo:"📷",img:"wbk-photographing-distance.jpg",demand:"ok",url:"https://webook.com/en/SA/JED/activities-adventures/events/photographing-86distance-moc89"},
- {id:"wb-kimpton-pool",t:"Day by the Pool · Kimpton KAFD",cat:"Experiences",tags:["water"],venue:"Kimpton KAFD",city:"Riyadh",run:["2026-11-17", "2027-02-28"],open:true,tm:"",p:299,price:"From SAR 299",emo:"🏊",img:"wbk-kimpton-pool.jpg",demand:"ok",url:"https://webook.com/en/SA/RUH/experience/events/day-by-the-pool-at-kimpton-kafd-826"},
- {id:"wb-rixos",t:"Day Pass · Rixos Obhur",cat:"Experiences",tags:["water"],venue:"Obhur, Jeddah",city:"Jeddah",run:["2026-11-17", "2027-02-28"],open:true,tm:"9 AM – 6 PM",p:150,price:"From SAR 150",emo:"🏖️",img:"wbk-rixos-obhur.jpg",demand:"ok",url:"https://webook.com/en/SA/JED/activities-adventures/events/day-pass-at-rixos-obhur-jeddah-26"},
- {id:"wb-la-playa",t:"La Playa Resort",cat:"Experiences",tags:["water"],venue:"Jeddah",city:"Jeddah",run:["2026-11-17", "2026-12-31"],tm:"8 AM – 3 PM",p:50,price:"From SAR 50",emo:"🏖️",img:"wbk-la-playa.jpg",demand:"ok",url:"https://webook.com/en/SA/JED/activities-adventures/events/twina-eid-event-26"},
  {id:"rs-elissa-wael",t:"Elissa & Wael Jassar Concert",cat:"Concerts",tags:["arabic-music"],venue:"Abu Bakr Salem Stage",city:"Riyadh",on:["2026-12-17", "2026-12-18"],tm:"7:00 PM",p:375,price:"From SAR 375",emo:"🎤",img:"rs-elissa-wael.jpg",demand:"hot",url:"https://webook.com/en/events/elissa-wael-jassar-concert-rs27-tickets-142552"},
  {id:"rs-tamer-ashour",t:"Tamer Ashour Concert",cat:"Concerts",tags:["arabic-music"],venue:"Abu Bakr Salem Stage",city:"Riyadh",on:["2026-12-10"],tm:"",p:395,price:"From SAR 395",emo:"🎤",img:"rs-tamer-ashour.jpg",demand:"hot",url:"https://webook.com/en/events/tamer-ashour-concert-rs27-tickets-636363"},
  {id:"rs-prince-world",t:"Prince of the World",cat:"Shows",tags:["theatre"],venue:"Mohammed Alali Theater",city:"Riyadh",on:["2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12"],tm:"",p:100,price:"From SAR 100",emo:"🎭",img:"rs-prince-world.jpg",demand:"ok",url:"https://webook.com/en/events/prince-of-the-world-play-rs27-tickets9090"},
@@ -742,7 +748,6 @@ var INTERESTS=[
  {k:"escape",label:"Escape Rooms & Horror",emo:"🔎"},
  {k:"gaming",label:"Gaming & VR",emo:"🎮"},
  {k:"parks",label:"Theme Parks & Rides",emo:"🎢"},
- {k:"water",label:"Pool, Beach & Water",emo:"🏊"},
  {k:"family",label:"Family & Kids",emo:"🧸"},
  {k:"animals",label:"Animals & Nature",emo:"🐬"},
  {k:"dining",label:"Restaurants & Lounges",emo:"🍽️"},
@@ -753,7 +758,7 @@ var BYKEY={};INTERESTS.forEach(function(it){BYKEY[it.k]=it;});
 var IGROUPS=[
  ["Music & comedy",["arabic-music","live-bands","comedy","theatre"]],
  ["Sports & action",["combat","football","majors","battle"]],
- ["Thrills",["escape","gaming","parks","water"]],
+ ["Thrills",["escape","gaming","parks"]],
  ["Family & nature",["family","animals"]],
  ["Food & culture",["dining","cafes","culture"]]
 ];
@@ -852,13 +857,43 @@ var CATS=["All"];
 var OUTINGS=[],PLAN_OVR={date:{},cancelled:{}},PLAN_META=null;
 var SLOT_TIME={morning:"10:00 AM",afternoon:"2:00 PM",evening:"7:00 PM",night:"9:30 PM"},SLOT_NAME={morning:"mornings",afternoon:"afternoons",evening:"evenings",night:"late nights"};
 function prefSlot(){var o=["evening","night","afternoon","morning"];for(var i=0;i<o.length;i++)if(bestTimes.indexOf(o[i])>=0)return o[i];return "evening";}
+function byIso(a,b){return a.iso<b.iso?-1:(a.iso>b.iso?1:0);}
+function whyFor(e,dt,src){
+  var why=[{booked:'You booked this',liked:'You liked this',maybe:'You said maybe, and it fits your taste',ai:'AI pick, close to what you like',shared:'From the plan you shared'}[src]||'In your plan'];
+  var tag=e.tags.filter(function(k){return SELECTED.indexOf(k)>=0;})[0];
+  if(tag)why.push(BYKEY[tag].label);
+  if(src!=='booked'){if(freeDays.indexOf(WD[dt.getDay()])>=0)why.push('on a '+WDL[dt.getDay()]+' you’re free');else if(freeDays.length&&e.on)why.push('only runs '+(e.on.length>1?'those dates':'that day'));}
+  return why.join(' · ')+'.';
+}
+function mkOuting(e,dt,src){
+  return {id:e.id,ev:e.id,iso:iso(dt),mon:MO[dt.getMonth()],d:fmtDate(dt),tm:e.tm||(e.on?'':SLOT_TIME[prefSlot()]),t:e.t,venue:e.venue,emo:e.emo,img:e.img,price:e.p||0,
+    state:BOOKED[e.id]?'booked':(e.demand==='sold'?'sold':'ready'),why:whyFor(e,dt,src),src:src};
+}
+function planMeta(){
+  var w=tasteProfile(),ids=Object.keys(SWIPES);
+  var top=Object.keys(w).filter(function(k){return w[k]>0&&BYKEY[k];}).sort(function(a,b){return w[b]-w[a];}).slice(0,4);
+  PLAN_META={liked:ids.filter(function(k){return SWIPES[k]==='yes';}).length,maybe:ids.filter(function(k){return SWIPES[k]==='maybe';}).length,skipped:ids.filter(function(k){return SWIPES[k]==='no';}).length,top:top.map(function(k){return [BYKEY[k].label,w[k]];})};
+}
+/* an outing that friends have seen, answered or that is booked keeps its place and its date when the plan is rebuilt */
+function pinnedIn(prev,id){var o=prev[id];return o&&fromIso(o.iso)>=TODAY&&(LOCK[id]||BOOKED[id]||Object.keys(VOTES[id]||{}).length)?o:null;}
+/* the saved plan comes back exactly as it was left; only dates that have passed drop off */
+function restorePlan(list){
+  var out=[];
+  list.forEach(function(x){var e=ev(x[0]);if(!e||PLAN_OVR.cancelled[e.id]||!isIso(x[1]))return;var dt=fromIso(x[1]);if(dt<TODAY)return;
+    if(out.some(function(o){return o.id===e.id;}))return;
+    out.push(mkOuting(e,dt,BOOKED[e.id]?'booked':(/^(liked|maybe|ai|shared)$/.test(x[2])?x[2]:'liked')));});
+  out.sort(byIso);OUTINGS=out;planDirty=false;planMeta();
+}
 function buildPlan(){
   var w=tasteProfile(),booked=Object.keys(BOOKED).filter(function(k){return BOOKED[k];});
   var ids=Object.keys(SWIPES),nLiked=ids.filter(function(k){return SWIPES[k]==='yes';}).length,picks=[];
+  var prev={};OUTINGS.forEach(function(o){prev[o.id]=o;});
   CATALOG.forEach(function(e){
-    if(PLAN_OVR.cancelled[e.id]||!available(e))return;
+    var pn=pinnedIn(prev,e.id);
+    if(PLAN_OVR.cancelled[e.id]||(!pn&&!available(e)))return;
     var sw=SWIPES[e.id],s=tasteScore(e,w);
     if(booked.indexOf(e.id)>=0)picks.push({e:e,s:100,src:'booked'});
+    else if(pn)picks.push({e:e,s:60+s,src:pn.src==='booked'?'liked':pn.src});
     else if(sw==='yes')picks.push({e:e,s:20+s,src:'liked'});
     else if(sw==='maybe'&&s>=3)picks.push({e:e,s:8+s,src:'maybe'});
     else if(!sw&&s>=4&&nearMe(e))picks.push({e:e,s:s,src:'ai'});
@@ -870,9 +905,11 @@ function buildPlan(){
   var days=freeDays.length?freeDays:["Fri","Sat"],used={},slot=prefSlot(),out=[];
   var cursor=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()+2);
   keep.sort(function(a,b){return (a.e.on?0:1)-(b.e.on?0:1)||b.s-a.s;});
+  keep.forEach(function(p){var pn=pinnedIn(prev,p.e.id),fixed=PLAN_OVR.date[p.e.id]||(pn&&pn.iso);if(fixed)used[fixed]=1;});
   keep.forEach(function(p){
-    var e=p.e,ds=eventDates(e),dt=null,fit=false;
+    var e=p.e,ds=eventDates(e),dt=null,fit=false,pn=pinnedIn(prev,e.id);
     if(PLAN_OVR.date[e.id])dt=fromIso(PLAN_OVR.date[e.id]);
+    else if(pn)dt=fromIso(pn.iso);
     else{
       var free=ds.filter(function(d){return days.indexOf(WD[d.getDay()])>=0;}),pool=free.length?free:ds;
       var open=function(d){return !used[iso(d)];};   /* never double-book a day while the event has another date */
@@ -882,21 +919,10 @@ function buildPlan(){
     }
     if(!dt)return;
     used[iso(dt)]=1;
-    var why=[{booked:'You booked this',liked:'You liked this',maybe:'You said maybe, and it fits your taste',ai:'AI pick, close to what you like'}[p.src]];
-    var tag=e.tags.filter(function(k){return SELECTED.indexOf(k)>=0;})[0];
-    if(tag)why.push(BYKEY[tag].label);
-    else if(p.src!=='booked'){var past=HISTORY.filter(function(x){return !x.upcoming&&x.tags.some(function(k){return e.tags.indexOf(k)>=0;});})[0];if(past)why.push('like '+past.t+', which you booked');}
-    if(p.src!=='booked'){if(fit)why.push('on a '+WDL[dt.getDay()]+' you’re free');else if(freeDays.length&&e.on)why.push('only runs '+(e.on.length>1?'those dates':'that day'));}
-    out.push({id:e.id,ev:e.id,iso:iso(dt),mon:MO[dt.getMonth()],d:fmtDate(dt),tm:e.tm||(e.on?'':SLOT_TIME[slot]),t:e.t,venue:e.venue,emo:e.emo,img:e.img,price:e.p||0,
-      state:p.src==='booked'?'booked':(e.demand==='sold'?'sold':'ready'),why:why.join(' · ')+'.',src:p.src});
+    out.push(mkOuting(e,dt,p.src));
   });
-  out.sort(function(a,b){return a.iso<b.iso?-1:(a.iso>b.iso?1:0);});
-  var prev={};OUTINGS.forEach(function(o){prev[o.id]=o;});out.forEach(function(o){if(prev[o.id]&&prev[o.id].members)o.members=prev[o.id].members;});
-  OUTINGS=out;planDirty=false;
-  var top=Object.keys(w).filter(function(k){return w[k]>0&&BYKEY[k];}).sort(function(a,b){return w[b]-w[a];}).slice(0,4);
-  PLAN_META={liked:nLiked,maybe:ids.filter(function(k){return SWIPES[k]==='maybe';}).length,skipped:ids.filter(function(k){return SWIPES[k]==='no';}).length,top:top.map(function(k){return [BYKEY[k].label,w[k]];})};
-  /* keep the new-friend matcher on the same signals: real bookings + what was liked */
-  planDirty=false;
+  out.sort(byIso);
+  OUTINGS=out;planDirty=false;planMeta();
 }
 function rebuildPlan(){PLAN_OVR={date:{},cancelled:{}};buildPlan();renderTimeline();toast('Plan rebuilt from your latest swipes and free days');}
 /* ===== who is using this, and what is kept on this device =====
@@ -907,6 +933,10 @@ var VOTES={};      /* my outings: eventId -> {friendName:'in'|'maybe'|'out'}, ad
 var INVITES=[];    /* plans friends sent me: {id,n,o:[{ev,iso,c:[eventIds]}],my:{eventId:vote},sent:bool} */
 var BOOKED={};     /* eventId -> true once I say I've booked it */
 var COMBO={};      /* eventId -> [eventId] added to that outing */
+var LOCK={};       /* eventId -> true once that outing has been sent to friends, so it stays in the plan with its date */
+var TIX={};        /* eventId -> how many tickets I'm booking for that outing */
+var BOOKED_ADD={}; /* 'outingId|addonId' -> true once I say I've booked that add-on */
+var SAVED_PLAN=[]; /* [[eventId,iso,src]] as last saved */
 var shareCtx=null,curOuting=null,hubOpen=null,hubAnim=null,planDirty=false;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function initials(n){n=(n||"").trim();if(!n)return "ME";var p=n.split(/\s+/);return (p.length>1?(p[0][0]+p[1][0]):n.slice(0,2)).toUpperCase();}
@@ -925,7 +955,8 @@ function respondedFriends(){var s={};planOutings().forEach(function(o){Object.ke
 var STORE_KEY='wbk-winter-planner-v1';
 function save(){
   try{localStorage.setItem(STORE_KEY,JSON.stringify({name:USER_NAME,pid:PLAN_ID,shared:SHARED,loc:USER_LOC,sel:SELECTED,sw:SWIPES,days:freeDays,times:bestTimes,
-    ovr:PLAN_OVR,combo:COMBO,booked:BOOKED,votes:VOTES,inv:INVITES,built:planBuilt,tut:tutSeen}));}catch(e){}
+    ovr:PLAN_OVR,combo:COMBO,booked:BOOKED,votes:VOTES,inv:INVITES,built:planBuilt,tut:tutSeen,
+    plan:OUTINGS.map(function(o){return [o.ev,o.iso,o.src];}),lock:LOCK,tix:TIX,badd:BOOKED_ADD}));}catch(e){}
 }
 function isIso(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'');}
 function load(){
@@ -942,6 +973,10 @@ function load(){
   VOTES=evMap(d.votes,function(v){return v&&typeof v==='object';});
   INVITES=(d.inv||[]).filter(function(p){return p&&/^[a-z0-9]{6,16}$/.test(p.id||'')&&Array.isArray(p.o);}).map(function(p){return {id:p.id,n:cleanName(p.n)||'A friend',o:p.o,my:p.my||{},sent:!!p.sent};});
   planBuilt=!!d.built;tutSeen=!!d.tut;
+  LOCK=evMap(d.lock,function(v){return !!v;});
+  TIX=evMap(d.tix,function(v){return v===Math.floor(v)&&v>=1&&v<=20;});
+  BOOKED_ADD={};Object.keys(d.badd||{}).forEach(function(k){var p=k.split('|');if(p.length===2&&ev(p[0])&&ev(p[1])&&d.badd[k]===true)BOOKED_ADD[k]=true;});
+  SAVED_PLAN=(Array.isArray(d.plan)?d.plan:[]).filter(function(x){return Array.isArray(x)&&ev(x[0])&&isIso(x[1]);}).slice(0,20);
   return true;
 }
 
@@ -960,34 +995,44 @@ function dayCode(iso){var p=String(iso).split('-'),n=Math.round((Date.UTC(+p[0],
 function dayIso(c){var n=parseInt(c,36);return isNaN(n)?'':new Date(DAY0+n*864e5).toISOString().slice(0,10);}
 function nameEnc(n){return btoa(unescape(encodeURIComponent(n||''))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function nameDec(t){try{t=String(t).replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)));}catch(e){return '';}}
-function packPlan(only,list){
-  if(!CODES_OK)return null;
+function packItems(rows){   /* rows: [[eventId,iso,[addonIds]]] */
+  if(!CODES_OK||!rows.length)return null;
   var its=[];
-  for(var i=0;i<list.length;i++){var o=list[i],d=dayCode(o.iso);if(!d)return null;
-    its.push(evCode(o.ev)+d+(COMBO[o.id]||[]).map(function(k){return '-'+evCode(k);}).join(''));}
-  return ['2',PLAN_ID,only?1:0,nameEnc(USER_NAME),its.join('_')].join('.');
+  for(var i=0;i<rows.length;i++){var d=dayCode(rows[i][1]);if(!d)return null;
+    its.push(evCode(rows[i][0])+d+(rows[i][2]||[]).map(function(k){return '-'+evCode(k);}).join(''));}
+  return its.join('_');
+}
+function unpackItems(t){
+  return String(t).split('_').map(function(x){var c=x.split('-');
+    return [CODE2EV[c[0].slice(0,4)]||'',dayIso(c[0].slice(4,6)),c.slice(1).map(function(k){return CODE2EV[k]||'';})];});
+}
+function packPlan(only,list){
+  var its=packItems(list.map(function(o){return [o.ev,o.iso,COMBO[o.id]||[]];}));
+  return its?['2',PLAN_ID,only?1:0,nameEnc(USER_NAME),its].join('.'):null;
 }
 function unpackPlan(raw){
-  var p=raw.split('.');if(p.length!==5||!p[4])return null;
-  return {v:2,i:p[1],n:nameDec(p[3]),s:p[2]==='1'?1:0,o:p[4].split('_').map(function(x){var c=x.split('-');
-    return [CODE2EV[c[0].slice(0,4)]||'',dayIso(c[0].slice(4,6)),c.slice(1).map(function(k){return CODE2EV[k]||'';})];})};
+  var p=raw.split('.');if(p[0]!=='2'||p.length!==5||!p[4])return null;
+  return {v:2,i:p[1],n:nameDec(p[3]),s:p[2]==='1'?1:0,o:unpackItems(p[4])};
 }
 var VOTE_CH={'in':'i',maybe:'m',out:'o'},CH_VOTE={i:'in',m:'maybe',o:'out'};
-function packReply(pid,a){
-  if(!CODES_OK)return null;
-  return ['2',pid,nameEnc(USER_NAME),Object.keys(a).map(function(k){return evCode(k)+VOTE_CH[a[k]];}).join('')].join('.');
+function packReply(pl,a){
+  var its=packItems(pl.o.map(function(x){return [x.ev,x.iso,x.c||[]];}));
+  if(!its)return null;
+  return ['3',pl.id,nameEnc(USER_NAME),nameEnc(pl.n==='A friend'?'':pl.n)||'-',its,Object.keys(a).map(function(k){return evCode(k)+VOTE_CH[a[k]];}).join('')].join('.');
 }
+function unpackAnswers(t){var a={};for(var i=0;i+5<=t.length;i+=5){var id=CODE2EV[t.slice(i,i+4)],v=CH_VOTE[t.charAt(i+4)];if(id&&v)a[id]=v;}return a;}
 function unpackReply(raw){
-  var p=raw.split('.');if(p.length!==4)return null;
-  var a={};for(var i=0;i+5<=p[3].length;i+=5){var id=CODE2EV[p[3].slice(i,i+4)],v=CH_VOTE[p[3].charAt(i+4)];if(id&&v)a[id]=v;}
-  return {v:2,i:p[1],n:nameDec(p[2]),a:a};
+  var p=raw.split('.');
+  if(p[0]==='2'&&p.length===4)return {v:2,i:p[1],n:nameDec(p[2]),a:unpackAnswers(p[3])};
+  if(p[0]==='3'&&p.length===6)return {v:3,i:p[1],n:nameDec(p[2]),on:nameDec(p[3]),o:unpackItems(p[4]),a:unpackAnswers(p[5])};
+  return null;
 }
 function planUrl(only){
   if(!PLAN_ID)PLAN_ID=newId();
   var list=only?[only]:planOutings();
   return baseUrl()+'#p='+(packPlan(only,list)||b64e({v:1,i:PLAN_ID,n:USER_NAME,s:only?1:0,o:list.map(function(o){return [o.ev,o.iso,COMBO[o.id]||[]];})}));
 }
-function replyUrl(pid,a){return baseUrl()+'#r='+(packReply(pid,a)||b64e({v:1,i:pid,n:USER_NAME,a:a}));}
+function replyUrl(pl,a){return baseUrl()+'#r='+(packReply(pl,a)||b64e({v:1,i:pl.id,n:USER_NAME,a:a}));}
 function shareText(only){
   var link=planUrl(only);
   if(only)return 'Let’s do '+only.t+' on '+only.d+' at '+only.venue+'! Tell me if you’re in 👇\n'+link;
@@ -997,7 +1042,7 @@ function shareText(only){
 function readLink(){
   var m=/[#&]([pr])=([A-Za-z0-9_.\-]+)/.exec(location.hash||'')||/[?&]([pr])=([A-Za-z0-9_.\-]+)/.exec(location.search||'');
   if(!m)return null;
-  var raw=m[2].replace(/\.+$/,''),d=/^2\./.test(raw)?(m[1]==='p'?unpackPlan(raw):unpackReply(raw)):b64d(raw);
+  var raw=m[2].replace(/\.+$/,''),d=/^[23]\./.test(raw)?(m[1]==='p'?unpackPlan(raw):unpackReply(raw)):b64d(raw);
   try{history.replaceState(null,'',location.pathname);}catch(e){}
   if(!d||typeof d!=='object')return {bad:true};
   return m[1]==='p'?importPlan(d):importReply(d);
@@ -1019,15 +1064,31 @@ function importPlan(d){
 /* a friend's answers arrive: add them to my plan */
 function importReply(d){
   var n=cleanName(d.n);if(!n||!d.a||typeof d.a!=='object')return {bad:true};
-  if(!PLAN_ID||d.i!==PLAN_ID)return {stray:true};
+  var mineTo=INVITES.filter(function(p){return p.id===d.i;})[0];
+  if(mineTo)return {ownReply:mineTo.n};   /* my own answers to a friend's plan: they tap it, not me */
+  var restored=0;
+  if(!PLAN_ID||d.i!==PLAN_ID){
+    /* this plan was made in another browser or on another device: bring it here from what the reply carries */
+    if(PLAN_ID||!Array.isArray(d.o)||!/^[a-z0-9]{6,16}$/.test(d.i||''))return {stray:true};
+    d.o.forEach(function(x){
+      var e=ev(x[0]);if(!e||!isIso(x[1])||fromIso(x[1])<TODAY)return;
+      var o=outing(e.id),dt=fromIso(x[1]);
+      if(o){if(o.iso!==x[1]){o.iso=x[1];o.d=fmtDate(dt);o.mon=MO[dt.getMonth()];PLAN_OVR.date[e.id]=x[1];}}
+      else{delete PLAN_OVR.cancelled[e.id];OUTINGS.push(mkOuting(e,dt,'shared'));}
+      var cb=(Array.isArray(x[2])?x[2]:[]).filter(function(k){return !!ev(k);}).slice(0,2);if(cb.length&&!(COMBO[e.id]||[]).length)COMBO[e.id]=cb;
+      LOCK[e.id]=true;restored++;});
+    if(!restored)return {stray:true};
+    OUTINGS.sort(byIso);PLAN_ID=d.i;planBuilt=true;if(!USER_NAME)setName(d.on);planMeta();
+  }
   var c=0;Object.keys(d.a).forEach(function(k){if(outing(k)&&/^(in|maybe|out)$/.test(d.a[k])){VOTES[k]=VOTES[k]||{};VOTES[k][n]=d.a[k];c++;}});
-  save();return {reply:n,count:c};
+  save();return {reply:n,count:c,restored:restored};
 }
 function handleLink(r){
   if(!r)return;
   if(r.plan){hubOpen=r.plan.id;go('timeline');toast(planOutings().length?r.plan.n+'’s plan was added to your winter plans':'This is '+r.plan.n+'’s plan. Answer for the nights you’re in for');}
-  else if(r.reply){hubOpen='me';go('timeline');toast(r.count?r.reply+'’s answers were added to your plan':r.reply+'’s answers are for outings no longer in your plan');}
-  else if(r.stray)toast('That reply belongs to a plan that isn’t saved on this device');
+  else if(r.reply){hubOpen='me';go('timeline');toast(r.restored?'Your plan is on this device now, with '+r.reply+'’s answers':(r.count?r.reply+'’s answers were added to your plan':r.reply+'’s answers are for outings no longer in your plan'));}
+  else if(r.ownReply){go('timeline');toast('That link carries your answers. It’s for '+r.ownReply+' to tap');}
+  else if(r.stray)toast('That reply is for a different plan than the one saved on this device');
   else if(r.mine){hubOpen='me';go('timeline');toast('That’s your own plan link');}
   else if(r.bad)toast('That link couldn’t be read');
 }
@@ -1035,7 +1096,7 @@ function handleLink(r){
 /* ===== swipe ===== */
 var deckIdx=0,filter="All",order=[],yes=0,maybe=0,no=0,decided={};
 function renderCats(){var w=document.getElementById('catchips');w.innerHTML='';var present={};EVENTS.forEach(function(e){present[e.cat]=1;});var list=["All"].concat(Object.keys(present));if(list.indexOf(filter)<0)filter='All';list.forEach(function(c){var b=document.createElement('button');b.className='chip'+(c===filter?' on':'');b.textContent=c;b.onclick=function(){filter=c;renderCats();buildDeck();};w.appendChild(b);});}
-function flagFor(e){if(e.demand==="hot")return '<div class="flag hot">Selling fast</div>';if(e.demand==="soon")return '<div class="flag soon">Not live yet</div>';return '';}
+function flagFor(e){if(e.demand==="hot")return '<span class="flag hot">Selling fast</span>';if(e.demand==="soon")return '<span class="flag soon">Not live yet</span>';return '';}
 function buildDeck(){
   var deck=document.getElementById('deck');
   [].slice.call(deck.querySelectorAll('.card')).forEach(function(c){c.remove();});
@@ -1046,9 +1107,9 @@ function buildDeck(){
     var e=EVENTS[order[k]];
     var card=document.createElement('div');card.className='card';card.style.zIndex=10+(order.length-k);card.dataset.eid=e.id;
     var img=IMG[e.id];
-    var art=img?'<div class="artwrap" style="background:'+e.g+'"><img class="artimg" src="'+img+'" alt="" decoding="async" draggable="false"></div>':'<div class="art" style="background:'+e.g+'">'+e.emo+'</div>';
-    var meta='<div class="meta"><h2>'+e.t+'</h2><div class="when">'+whenText(e)+'</div><div class="venue">'+e.venue+(e.venue.indexOf(e.city)<0?', '+e.city:'')+'</div><div class="pr"><span class="price">'+e.price+'</span><span class="fr">'+(DECK_NOTE[e.id]==='trip'?'Worth the trip to '+e.city:'')+'</span></div></div>';
-    card.innerHTML=art+'<div class="scrim"></div><div class="cat">'+reasonFor(e)+'</div>'+flagFor(e)+meta;
+    var art=img?'<div class="artwrap" style="background:'+e.g+'"><img class="artbg" src="'+img+'" alt="" aria-hidden="true" decoding="async" draggable="false"><img class="artimg" src="'+img+'" alt="" decoding="async" draggable="false"></div>':'<div class="art" style="background:'+e.g+'">'+e.emo+'</div>';
+    var meta='<div class="meta"><div class="tags"><span class="cat">'+reasonFor(e)+'</span>'+flagFor(e)+'<span class="price">'+e.price+'</span></div><h2>'+e.t+'</h2><div class="when">'+whenText(e)+'</div><div class="venue">'+e.venue+(e.venue.indexOf(e.city)<0?', '+e.city:'')+(DECK_NOTE[e.id]==='trip'?' · worth the trip':'')+'</div></div>';
+    card.innerHTML=art+meta;
     deck.insertBefore(card,deck.firstChild);
   }
   restack();
@@ -1151,7 +1212,7 @@ function friendPlanHtml(pl){
     function b(k,lab){return '<button class="vb '+k+(v===k?' on':'')+'" onclick="setVote(\''+pl.id+'\',\''+o.id+'\',\''+k+'\')">'+lab+'</button>';}
     return '<div class="vcard"><div class="vtop">'+thumbHtml(o,'vth')+'<div class="c"><div class="d">'+o.d+(o.tm?' · '+o.tm:'')+'</div><h3>'+o.t+o.combo.map(function(e){return ' + '+e.t;}).join('')+'</h3><div class="vv">'+o.venue+' · '+(o.price?'From SAR '+money(o.price):'Price on webook.com')+'</div></div></div>'+
       '<div class="vbtns">'+b('in','I’m in')+b('maybe','Maybe')+b('out','Can’t')+'</div>'+
-      (v==='in'?'<div class="vnote">You’re in. <a href="'+esc(o.url)+'" target="_blank" rel="noopener">Book your seat on webook</a></div>':'')+'</div>';
+      (v==='in'?'<div class="vnote">You’re in. <a href="'+esc(o.url)+'" target="_blank" rel="noopener">Book your seat on webook</a>'+o.combo.map(function(e){return ' · <a href="'+esc(e.url)+'" target="_blank" rel="noopener">Book '+e.t+'</a>';}).join('')+'</div>':'')+'</div>';
   }).join('');
   h+='<div class="replybox">'+(USER_NAME?'':'<input class="pvname" id="rn-'+pl.id+'" placeholder="Your first name" maxlength="24" autocomplete="given-name">')+
     '<a class="btn wa'+(ans?'':' off')+'" href="'+(USER_NAME&&ans?esc(waUrl(replyText(pl))):'#')+'" target="_blank" rel="noopener" onclick="return sendReply(event,\''+pl.id+'\')"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Send my answers to '+who+'</a>'+
@@ -1166,7 +1227,7 @@ function setVote(pid,id,k){
 function replyText(pl){
   var items=planItems(pl),g={'in':[],maybe:[],out:[]},a={};
   items.forEach(function(o){var v=pl.my[o.id];if(v){g[v].push(o.t+' ('+o.d+')');a[o.id]=v;}});
-  var link=replyUrl(pl.id,a);
+  var link=replyUrl(pl,a);
   return USER_NAME+'’s answers for your winter plan:'+(g['in'].length?'\n✅ In: '+g['in'].join(', '):'')+(g.maybe.length?'\n🤔 Maybe: '+g.maybe.join(', '):'')+(g.out.length?'\n❌ Can’t: '+g.out.join(', '):'')+'\nTap to add my answers to your plan 👇\n'+link;
 }
 function sendReply(e,pid){
@@ -1234,6 +1295,7 @@ function renderSharePreview(){
   var sb=document.getElementById('shareBtn');if(sb)sb.href=(USER_NAME&&planOutings().length)?waUrl(txt):'#';
   document.getElementById('shareStatus').innerHTML=SHARED?'<div class="badge g" style="margin:12px 0 0">✓ Shared '+SHARED+'×</div>':'';
 }
+function lockShared(){(shareCtx?[shareCtx]:planOutings()).forEach(function(o){LOCK[o.id]=true;});}
 function needName(){
   var el=document.getElementById('shName');if(el)setName(el.value);
   if(USER_NAME)return true;
@@ -1242,7 +1304,7 @@ function needName(){
 function doShare(e){
   if(!planOutings().length){e.preventDefault();toast('Build your plan first');return false;}
   if(!needName()){e.preventDefault();return false;}
-  e.currentTarget.href=waUrl(shareText(shareCtx));SHARED++;save();setTimeout(renderSharePreview,600);
+  e.currentTarget.href=waUrl(shareText(shareCtx));lockShared();SHARED++;save();setTimeout(renderSharePreview,600);
   return true;
 }
 function copyPlanLink(){
@@ -1250,6 +1312,7 @@ function copyPlanLink(){
   if(!needName())return;
   var link=planUrl(shareCtx);
   function fallback(){showAct('<h4>Your link</h4><div class="acttitle" style="font-size:13.5px;font-weight:400;word-break:break-all;user-select:all;-webkit-user-select:all">'+esc(link)+'</div><div class="wasub" style="margin-top:8px">Press and hold to copy it.</div><button class="btn ghost" style="margin-top:10px" onclick="closeAct()">Done</button>');}
+  lockShared();save();
   try{navigator.clipboard.writeText(link).then(function(){SHARED++;save();renderSharePreview();toast('Link copied');},fallback);}catch(x){fallback();}
 }
 
@@ -1328,7 +1391,7 @@ function openCancel(){
     (o.state==='booked'?' This does not cancel your webook booking; do that on webook.com.':'')+'</div>'+
     '<button class="btn danger" style="margin-top:12px" onclick="doCancel()">Yes, remove it</button><button class="btn ghost" style="margin-top:10px" onclick="closeAct()">Keep it</button>');
 }
-function doCancel(){var o=curOuting,i=OUTINGS.indexOf(o);if(i>=0)OUTINGS.splice(i,1);PLAN_OVR.cancelled[o.id]=1;delete VOTES[o.id];delete COMBO[o.id];delete BOOKED[o.id];closeAct();toast(o.t+' removed from your winter');go('timeline');}
+function doCancel(){var o=curOuting,i=OUTINGS.indexOf(o);if(i>=0)OUTINGS.splice(i,1);PLAN_OVR.cancelled[o.id]=1;delete VOTES[o.id];delete COMBO[o.id];delete BOOKED[o.id];delete LOCK[o.id];delete TIX[o.id];Object.keys(BOOKED_ADD).forEach(function(k){if(k.indexOf(o.id+'|')===0)delete BOOKED_ADD[k];});save();closeAct();toast(o.t+' removed from your winter');go('timeline');}
 
 /* ===== one outing: who's coming, and booking on webook ===== */
 function openOuting(o){curOuting=o;renderOuting();go('outing');}
@@ -1359,14 +1422,65 @@ function renderOuting(){
   }else{
     h+='<div class="proglab"><b>'+(ins.length+1)+' going</b><span style="color:var(--mut)">you + '+ins.length+' of '+tot+' who answered</span></div><div class="prog"><span style="width:'+Math.round(ins.length/tot*100)+'%"></span></div>'+
       voteRow('', 'you', true)+ins.map(function(n){return voteRow(n,'in');}).join('')+mbs.map(function(n){return voteRow(n,'maybe');}).join('')+outs.map(function(n){return voteRow(n,'out');}).join('')+
-      '<button class="btn ghost" style="margin-top:10px" onclick="openShare(curOuting.id)"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Invite more friends to this event</button>'+
-      (ins.length?'<a class="btn ghost" style="margin-top:10px" target="_blank" rel="noopener" href="'+esc(waUrl(bookText(o)))+'"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Send the booking link to friends</a>':'');
+      '<button class="btn ghost" style="margin-top:10px" onclick="openShare(curOuting.id)"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Invite more friends to this event</button>';
   }
   body.innerHTML=h;
-  body.insertAdjacentHTML('beforeend',outingAddonHTML()+manageHTML());
-  bar.innerHTML='<a class="btn primary" target="_blank" rel="noopener" href="'+esc(e.url)+'">Book on webook</a>'+
-    '<button class="btn ghost" style="margin-top:10px" onclick="toggleBooked()">'+(booked?'Booked ✓ · tap to undo':'I’ve booked it')+'</button>';
+  body.insertAdjacentHTML('beforeend',bookingHTML()+outingAddonHTML()+manageHTML());
+  var steps=bookSteps(o),next=steps.filter(function(x){return !x.done;})[0];
+  bar.innerHTML=next?'<a class="btn primary" target="_blank" rel="noopener" href="'+esc(next.e.url)+'">'+(steps.length>1?'Book '+(steps.indexOf(next)+1)+' of '+steps.length+': '+next.e.t:'Book on webook')+'</a>'+
+      '<button class="btn ghost" style="margin-top:10px" onclick="toggleBookedItem(\''+next.key+'\')">I’ve booked '+(steps.length>1?'this one':'it')+'</button>'
+    :'<button class="btn ghost" onclick="toggleBookedItem(\'\')">'+(steps.length>1?'All booked ✓':'Booked ✓')+' · tap to undo</button>';
 }
+/* what has to be booked for this outing: the event itself, then anything added to it. Each has its own webook page. */
+function bookSteps(o){
+  return [outingEvent(o)].concat(comboOf(o)).map(function(e,i){return {e:e,key:i?e.id:'',done:i?!!BOOKED_ADD[o.id+'|'+e.id]:!!BOOKED[o.id]};});
+}
+function tixFor(o){return TIX[o.id]||Math.min(20,1+votersFor(o,'in').length);}
+function setTix(d){var o=curOuting;if(!o)return;TIX[o.id]=Math.max(1,Math.min(20,tixFor(o)+d));save();renderOuting();}
+function bookingHTML(){
+  var o=curOuting,n=tixFor(o),ins=votersFor(o,'in').length,steps=bookSteps(o),total=0,known=true;
+  steps.forEach(function(x){if(x.e.p)total+=x.e.p*n;else known=false;});
+  var h='<div class="subh" style="margin-top:20px">Booking</div>'+
+    '<div class="tixrow"><div><b>Tickets</b><small>'+(ins?'You + '+ins+' friend'+(ins>1?'s':'')+' who said in':'Add one for each friend you’re booking for')+'</small></div>'+
+    '<div class="stepper"><button onclick="setTix(-1)" aria-label="Fewer tickets">−</button><span>'+n+'</span><button onclick="setTix(1)" aria-label="More tickets">+</button></div></div>';
+  h+=steps.map(function(x,i){
+    return '<div class="bk'+(x.done?' done':'')+'">'+thumbHtml(x.e,'th')+'<div class="c"><h3>'+(steps.length>1?(i+1)+'. ':'')+x.e.t+(x.done?' ✓':'')+'</h3>'+
+      '<div class="sub">'+(x.e.p?'From SAR '+money(x.e.p)+(n>1?' × '+n+' = SAR '+money(x.e.p*n):''):'Price on webook.com')+'</div>'+
+      '<a class="rm" href="'+esc(x.e.url)+'" target="_blank" rel="noopener">Book on webook</a> · <a class="rm" onclick="toggleBookedItem(\''+x.key+'\')">'+(x.done?'Undo booked':'Mark as booked')+'</a>'+
+      (i?' · <a class="rm" onclick="removeAddon(\''+x.e.id+'\')">Remove</a>':'')+'</div></div>';}).join('');
+  h+='<div class="vnote">'+(steps.length>1?'These are '+steps.length+' separate bookings on webook, so book them one after the other. ':'')+
+    'Choose '+n+' ticket'+(n>1?'s':'')+' on webook’s page'+(known&&total&&(n>1||steps.length>1)?', about SAR '+money(total)+' in total':'')+'. You pay on webook.</div>';
+  if(n>1)h+='<button class="btn ghost" style="margin-top:12px" onclick="openSplit()">Split the cost with friends</button>';
+  if(ins)h+='<a class="btn ghost" style="margin-top:10px" target="_blank" rel="noopener" href="'+esc(waUrl(bookText(o)))+'"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Everyone books their own</a>';
+  return h;
+}
+function toggleBookedItem(key){
+  var o=curOuting;if(!o)return;
+  if(!key){toggleBooked();return;}
+  var k=o.id+'|'+key;if(BOOKED_ADD[k])delete BOOKED_ADD[k];else BOOKED_ADD[k]=true;
+  save();renderOuting();toast(BOOKED_ADD[k]?'Marked as booked':'No longer marked as booked');
+}
+/* splitting: webook takes one payment from whoever books, so the split is a message asking each friend for their share */
+function splitNames(o){return [o.t].concat(comboOf(o).map(function(e){return e.t;})).join(' and ');}
+function openSplit(){
+  var o=curOuting,n=tixFor(o),est=0;bookSteps(o).forEach(function(x){est+=(x.e.p||0)*n;});
+  showAct('<h4>Split the cost</h4><div class="acttitle">'+o.t+' · '+n+' tickets</div>'+
+    '<div class="wasub" style="margin-top:6px">webook takes one payment from whoever books. Enter what you paid and send each friend their share on WhatsApp.</div>'+
+    '<div class="wasub" style="margin:10px 12px 6px;color:var(--ink);font-weight:600">Total you paid (SAR)</div>'+
+    '<div style="padding:0 12px"><input class="pvname" id="splitAmt" inputmode="decimal" autocomplete="off" value="'+(est||'')+'" oninput="renderSplit()"></div>'+
+    '<div class="wasub" id="splitOut" style="margin-top:10px"></div>'+
+    '<a class="btn wa" id="splitBtn" style="margin-top:6px" href="#" target="_blank" rel="noopener" onclick="return sendSplit(event)"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg> Send the split on WhatsApp</a>'+
+    '<button class="btn ghost" style="margin-top:10px" onclick="closeAct()">Close</button>');
+  renderSplit();
+}
+function splitAmount(){var el=document.getElementById('splitAmt'),v=el?parseFloat(String(el.value).replace(/,/g,'')):NaN;return v>0&&v<1e7?v:0;}
+function renderSplit(){
+  var o=curOuting,n=tixFor(o),v=splitAmount(),each=Math.ceil(v/n*100)/100,out=document.getElementById('splitOut'),b=document.getElementById('splitBtn');
+  if(!out||!b)return;
+  out.textContent=v?'SAR '+money(each)+' each, split between '+n+' people.':'Enter the total to see each share.';
+  b.href=v?waUrl('I booked '+n+' tickets for '+splitNames(o)+' on '+o.d+' on webook. Total SAR '+money(v)+', so SAR '+money(each)+' each. Please send me your share 🙏'):'#';
+}
+function sendSplit(e){if(!splitAmount()){e.preventDefault();toast('Enter the total you paid');return false;}renderSplit();return true;}
 /* webook can't tell this page what was bought, so the member says so */
 function toggleBooked(){
   var o=curOuting;if(!o)return;
@@ -1388,7 +1502,6 @@ function addonFor(o){
 }
 function outingAddonHTML(){
   var o=curOuting,h='',added=comboOf(o);
-  if(added.length)h+='<div class="subh" style="margin-top:20px">Added to this outing</div>'+added.map(function(e){return '<div class="bk">'+thumbHtml(e,'th')+'<div class="c"><h3>'+e.t+'</h3><div class="sub">Same day · '+e.price+'</div><a class="rm" href="'+esc(e.url)+'" target="_blank" rel="noopener">Book on webook</a> · <a class="rm" onclick="removeAddon(\''+e.id+'\')">Remove</a></div></div>';}).join('');
   var a=addonFor(o);
   if(a)h+='<div class="handoff" style="margin-top:12px;"><span class="wbk">Make it a combo</span>Pair this with <b>'+a.name+'</b> — '+a.pitch+'. <span style="color:var(--mut)">'+a.price+'</span><button class="btn ghost" style="margin-top:9px" onclick="addAddon(\''+a.id+'\')">+ Add '+a.name.split(' · ')[0]+' to this outing</button></div>';
   return h;
@@ -1400,7 +1513,7 @@ function addAddon(id){
 }
 function removeAddon(id){
   var o=curOuting;if(!o)return;
-  COMBO[o.id]=(COMBO[o.id]||[]).filter(function(x){return x!==id;});
+  COMBO[o.id]=(COMBO[o.id]||[]).filter(function(x){return x!==id;});delete BOOKED_ADD[o.id+'|'+id];
   save();renderOuting();toast('Removed from this outing');
 }
 
@@ -1482,7 +1595,7 @@ function askReset(){
 }
 function doReset(){
   try{localStorage.removeItem(STORE_KEY);}catch(e){}
-  USER_NAME="";PLAN_ID="";SHARED=0;planBuilt=false;tutSeen=false;VOTES={};INVITES=[];BOOKED={};COMBO={};
+  USER_NAME="";PLAN_ID="";SHARED=0;planBuilt=false;tutSeen=false;VOTES={};INVITES=[];BOOKED={};COMBO={};LOCK={};TIX={};BOOKED_ADD={};SAVED_PLAN=[];
   SELECTED=[];SWIPES={};freeDays=[];bestTimes=[];PLAN_OVR={date:{},cancelled:{}};OUTINGS=[];PLAN_META=null;USER_LOC="Riyadh";hubOpen=null;planDirty=false;
   var s=document.getElementById('aSearch');if(s)s.value='';
   closeAct();syncCalendar();renderLoc();renderInterests();resetDeck();renderTimeline();go('cover');toast('Cleared. This device starts fresh.');
@@ -1494,7 +1607,7 @@ function confetti(){var w=document.getElementById('confetti');var cs=['#ec1f82',
 (function(){var dk=document.getElementById('deck');dk.addEventListener('pointerdown',deckDown);window.addEventListener('pointermove',deckMove);window.addEventListener('pointerup',deckEnd);window.addEventListener('pointercancel',deckEnd);})();
 load();
 syncCalendar();renderLoc();renderInterests();resetDeck();
-if(planBuilt)buildPlan();
+if(planBuilt){if(SAVED_PLAN.length)restorePlan(SAVED_PLAN);else buildPlan();}
 renderTimeline();
 var LINKED=readLink();
 renderCover();
