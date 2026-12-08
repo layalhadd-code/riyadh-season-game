@@ -907,7 +907,7 @@ function sessionDeck(){
     var w=tasteProfile(),have={};out.forEach(function(e){have[e.id]=1;});
     pool.filter(function(e){return !have[e.id]&&nearMe(e)&&tasteScore(e,w)>0;}).sort(function(a,b){return tasteScore(b,w)-tasteScore(a,w);}).forEach(function(e){if(out.length<6){DECK_NOTE[e.id]='taste';out.push(e);}});
   }
-  return out.slice(0,12);
+  return out.slice(0,15);
 }
 function reasonFor(e){
   if(DECK_NOTE[e.id]==='taste')return 'Suggested from your taste';
